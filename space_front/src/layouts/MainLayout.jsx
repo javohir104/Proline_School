@@ -1,0 +1,184 @@
+import { useState } from 'react'
+import { Link, Outlet, useLocation } from 'react-router-dom'
+import LessonReminder from '../components/LessonReminder'
+import PaymentBanner from '../components/PaymentBanner'
+import PwaPrompt from '../components/PwaPrompt'
+import useBilling from '../hooks/useBilling'
+import { Avatar } from '../components/ui'
+import { isPremium } from '../utils/premium'
+import { motion, AnimatePresence } from 'framer-motion'
+import Logo from '../components/ui/Logo'
+import {
+  Home,
+  Swords,
+  UserCircle,
+  Coins,
+  ShoppingBag,
+  Trophy,
+  CalendarCheck,
+  Wallet,
+  Menu,
+  X,
+  LogOut,
+  Crown,
+} from 'lucide-react'
+import { useAuth } from '../context/AuthContext'
+import { studentService } from '../services'
+import { getDirection } from '../utils/directions'
+import { t } from '../i18n'
+import LanguageSwitcher from '../components/LanguageSwitcher'
+
+const NAV_ITEMS = [
+  { name: 'Bosh sahifa', path: '/user/dashboard', icon: Home },
+  { name: 'Darslarim', path: '/user/lessons', icon: CalendarCheck },
+  { name: 'To‘lovlar', path: '/user/payments', icon: Wallet },
+  { name: 'Battle', path: '/user/battle', icon: Swords },
+  { name: 'Reyting', path: '/user/leaderboard', icon: Trophy },
+  { name: 'Do‘kon', path: '/user/shop', icon: ShoppingBag },
+  { name: 'Coinlar', path: '/user/coins', icon: Coins },
+  { name: 'Premium', path: '/user/premium', icon: Crown, premium: true },
+  { name: 'Profil', path: '/user/profile', icon: UserCircle },
+]
+
+export default function MainLayout() {
+  const [sidebarOpen, setSidebarOpen] = useState(false)
+  const location = useLocation()
+  const { user, logout } = useAuth()
+  const isStudent = user?.role === 'user'
+  const { billing } = useBilling({ enabled: isStudent })
+
+  return (
+    <div className="min-h-screen bg-space-900 text-white flex">
+      {/* Mobile Drawer Overlay */}
+      <AnimatePresence>
+        {sidebarOpen && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 z-40 bg-black/60 backdrop-blur-sm md:hidden"
+            onClick={() => setSidebarOpen(false)}
+          />
+        )}
+      </AnimatePresence>
+
+      {/* Sidebar */}
+      <aside
+        className={`fixed inset-y-0 left-0 z-50 w-64 bg-space-800 border-r border-space-700 transform transition-transform duration-300 ease-in-out flex flex-col
+          ${sidebarOpen ? 'translate-x-0' : '-translate-x-full'} md:translate-x-0`}
+      >
+        <div className="flex items-center justify-between h-16 px-6 border-b border-space-700">
+          <Link to="/user/dashboard" className="flex items-center gap-2">
+            <Logo className="w-9 h-9" withText />
+          </Link>
+          <button onClick={() => setSidebarOpen(false)} className="md:hidden p-2 hover:bg-space-700 rounded-lg text-white">
+            <X size={24} />
+          </button>
+        </div>
+
+        <nav className="p-4 space-y-1 flex-1 overflow-y-auto">
+          {NAV_ITEMS.map((item) => {
+            const Icon = item.icon
+            const isActive =
+              location.pathname === item.path ||
+              (item.path !== '/user/dashboard' && location.pathname.startsWith(item.path))
+            return (
+              <Link
+                key={item.path}
+                to={item.path}
+                onClick={() => setSidebarOpen(false)}
+                className="block"
+              >
+                <motion.div
+                  whileHover={{ scale: 1.02 }}
+                  className={`flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-colors cursor-pointer ${
+                    isActive
+                      ? 'bg-mars-600/20 text-mars-400 border border-mars-600/50'
+                      : item.premium
+                        ? 'text-amber-300 hover:bg-amber-500/10'
+                        : 'text-space-400 hover:text-white hover:bg-space-700/50'
+                  }`}
+                >
+                  <Icon size={20} />
+                  {t(item.name)}
+                  {item.premium && isPremium(user) && <span className="ml-auto text-[10px] px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300">{t('Faol')}</span>}
+                </motion.div>
+              </Link>
+            )
+          })}
+        </nav>
+
+        <div className="p-6 border-t border-space-700">
+          <div className="flex items-center gap-3 mb-4 p-3 rounded-xl bg-space-700/50">
+            <Avatar name={user?.name} src={user?.avatar} user={user} online={false} />
+            <div className="flex-1 min-w-0">
+              <p className="text-sm font-medium truncate text-white">{user?.name || t('Foydalanuvchi')}</p>
+              <p className={`text-xs truncate ${getDirection(user?.direction).text}`}>{t(getDirection(user?.direction).label)}</p>
+            </div>
+          </div>
+          <button
+            onClick={logout}
+            className="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-mars-400 hover:bg-space-700/50 transition-colors"
+          >
+            <LogOut size={20} />
+            {t('Chiqish')}
+          </button>
+        </div>
+      </aside>
+
+      {/* Main Content */}
+      <div className="flex-1 md:pl-64 flex flex-col min-w-0 min-h-screen">
+        <header className="sticky top-0 z-30 bg-space-900/80 backdrop-blur-md border-b border-space-700">
+          <div className="flex items-center justify-between px-6 py-4 md:px-8">
+            <div className="flex items-center gap-3">
+              <button
+                onClick={() => setSidebarOpen(!sidebarOpen)}
+                className="md:hidden p-2 text-white hover:bg-space-800 rounded-lg"
+              >
+                <Menu size={24} />
+              </button>
+              <h1 className="text-lg font-semibold">{t(getPageTitle(location.pathname))}</h1>
+            </div>
+            <div className="flex items-center gap-3">
+              <LanguageSwitcher compact />
+              <Link
+                to="/user/coins"
+                className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-500/15 border border-amber-500/40 text-amber-300 text-sm font-semibold"
+                title={t('Coin balansi')}
+              >
+                <Coins size={16} />
+                {user?.coinBalance ?? 0}
+              </Link>
+              <span className="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-mars-600/15 border border-mars-600/40 text-mars-300 text-sm font-semibold" title={t('Tajriba (XP)')}>
+                {user?.xp ?? 0} XP
+              </span>
+              <Link to="/user/profile" className="ml-1">
+                <Avatar name={user?.name} src={user?.avatar} user={user} size="w-8 h-8" online={false} />
+              </Link>
+            </div>
+          </div>
+        </header>
+
+        <main className="p-6 md:p-8 flex-1">
+          {isStudent && <LessonReminder role="student" loadGroups={studentService.getMyGroups} />}
+          {isStudent && <PaymentBanner billing={billing} />}
+          {isStudent && <PwaPrompt />}
+          <Outlet />
+        </main>
+      </div>
+    </div>
+  )
+}
+
+function getPageTitle(path) {
+  if (path.includes('/dashboard')) return 'Bosh sahifa'
+  if (path.includes('/battle')) return 'Battle'
+  if (path.includes('/profile')) return 'Profil'
+  if (path.includes('/coins')) return 'Coinlar'
+  if (path.includes('/shop')) return 'Do‘kon'
+  if (path.includes('/leaderboard')) return 'Reyting'
+  if (path.includes('/lessons')) return 'Darslarim'
+  if (path.includes('/payments')) return 'To‘lovlar'
+  if (path.includes('/premium')) return 'Premium'
+  return 'ProLine'
+}

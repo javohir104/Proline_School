@@ -1,0 +1,66 @@
+// ProLine fanlari (battle yo'nalishlari).
+// Backend'dagi src/config/directions.js bilan bir xil bo'lishi kerak.
+export const DIRECTIONS = [
+  {
+    id: 'math',
+    label: 'Matematika',
+    short: '∑',
+    description: 'Arifmetika, algebra, geometriya',
+    color: 'from-sky-500 to-blue-700',
+    text: 'text-sky-400',
+    ring: 'border-sky-500/60',
+    bg: 'bg-sky-500/15',
+  },
+  {
+    id: 'russian',
+    label: 'Rus tili',
+    short: 'RU',
+    description: 'Grammatika, so‘z boyligi',
+    color: 'from-rose-500 to-red-700',
+    text: 'text-rose-400',
+    ring: 'border-rose-500/60',
+    bg: 'bg-rose-500/15',
+  },
+  {
+    id: 'english',
+    label: 'Ingliz tili',
+    short: 'EN',
+    description: 'Grammar, vocabulary',
+    color: 'from-indigo-500 to-violet-700',
+    text: 'text-indigo-300',
+    ring: 'border-indigo-500/60',
+    bg: 'bg-indigo-500/15',
+  },
+  {
+    id: 'turkish',
+    label: 'Turk tili',
+    short: 'TR',
+    description: 'Gramer, kelimeler',
+    color: 'from-amber-400 to-orange-600',
+    text: 'text-amber-400',
+    ring: 'border-amber-500/60',
+    bg: 'bg-amber-500/15',
+  },
+  {
+    id: 'korean',
+    label: 'Koreys tili',
+    short: 'KR',
+    description: 'Hangul, so‘zlar, grammatika',
+    color: 'from-emerald-400 to-teal-700',
+    text: 'text-emerald-400',
+    ring: 'border-emerald-500/60',
+    bg: 'bg-emerald-500/15',
+  },
+  {
+    id: 'it',
+    label: 'IT',
+    short: 'IT',
+    description: 'Kompyuter savodxonligi, dasturlash',
+    color: 'from-fuchsia-500 to-purple-700',
+    text: 'text-fuchsia-400',
+    ring: 'border-fuchsia-500/60',
+    bg: 'bg-fuchsia-500/15',
+  },
+]
+
+export const getDirection = (id) => DIRECTIONS.find((d) => d.id === id) || DIRECTIONS[0]

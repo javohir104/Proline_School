@@ -1,0 +1,61 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --mars-500: #3574f0;
+    --mars-600: #0b55d6;
+    --space-900: #070b14;
+  }
+
+  body {
+    @apply bg-space-900 text-white antialiased;
+    font-family: 'Inter', sans-serif;
+    overflow-x: hidden;
+  }
+
+  * {
+    scroll-behavior: smooth;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-space-800/50 backdrop-blur-md border border-space-700/50 rounded-2xl shadow-xl;
+  }
+
+  .mars-btn {
+    @apply inline-flex items-center justify-center px-6 py-3 rounded-xl font-semibold transition-all duration-300
+      bg-mars-600 text-white hover:bg-mars-500 hover:shadow-[0_0_20px_rgba(11,85,214,0.55)]
+      active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .mars-btn-outline {
+    @apply inline-flex items-center justify-center px-6 py-3 rounded-xl font-semibold transition-all duration-300
+      border border-mars-600 text-mars-400 hover:bg-mars-600 hover:text-white
+      active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .input-field {
+    @apply w-full px-4 py-3 rounded-xl bg-space-700/50 border border-space-600 text-white
+      placeholder-space-500 focus:outline-none focus:border-mars-500 focus:ring-1 focus:ring-mars-500
+      transition-all duration-200;
+  }
+
+  .skeleton {
+    @apply animate-pulse rounded-lg bg-space-700;
+  }
+}
+
+@layer utilities {
+  .text-mars-gradient {
+    background: linear-gradient(to right, #3574f0, #6096fa, #93b9fd);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .bg-mars-gradient {
+    background: linear-gradient(135deg, #070b14 0%, #0d1422 50%, #162035 100%);
+  }
+}

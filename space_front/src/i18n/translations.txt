@@ -1,0 +1,683 @@
+# ProLine tarjimalari. Format: o'zbekcha ||| ruscha ||| inglizcha
+# Yangi matn qo'shsangiz shu faylga yozing va `npm run i18n` ni ishga tushiring (ru.js va en.js yangilanadi).
+# {n}, {name} kabi o'rinlarni o'zgartirmang.
+
+## Umumiy
+Xatolik ||| Ошибка ||| Error
+An error occurred ||| Произошла ошибка ||| An error occurred
+Saqlash ||| Сохранить ||| Save
+Saqlandi ||| Сохранено ||| Saved
+Saqlab bo‘lmadi ||| Не удалось сохранить ||| Could not save
+Saqlashda xatolik ||| Ошибка при сохранении ||| Error while saving
+Yuklab bo‘lmadi ||| Не удалось загрузить ||| Could not load
+Bekor qilish ||| Отмена ||| Cancel
+Tahrirlash ||| Редактировать ||| Edit
+O‘chirish ||| Удалить ||| Delete
+O‘chirildi ||| Удалено ||| Deleted
+Qo‘shish ||| Добавить ||| Add
+Tayyor ||| Готово ||| Done
+Hammasi ||| Все ||| All
+Barchasi ||| Все ||| All
+Holat ||| Статус ||| Status
+Sana ||| Дата ||| Date
+Panel ||| Панель ||| Panel
+Chiqish ||| Выйти ||| Log out
+Mavzu ||| Тема ||| Theme
+Mavzuni almashtirish ||| Сменить тему ||| Toggle theme
+Siz ||| Вы ||| You
+Nusxalash ||| Копировать ||| Copy
+Nusxalandi ||| Скопировано ||| Copied
+Hozircha bo‘sh ||| Пока пусто ||| Nothing here yet
+Hech kim topilmadi ||| Никого не найдено ||| No one found
+Qidirilmoqda... ||| Поиск... ||| Searching...
+so‘m ||| сум ||| UZS
+do‘st ||| друг ||| friend
+Progress ||| Прогресс ||| Progress
+Foydalanuvchi ||| Пользователь ||| User
+· nofaol ||| · неактивен ||| · inactive
+
+## Fanlar
+Matematika ||| Математика ||| Mathematics
+Rus tili ||| Русский язык ||| Russian
+Ingliz tili ||| Английский язык ||| English
+Turk tili ||| Турецкий язык ||| Turkish
+Koreys tili ||| Корейский язык ||| Korean
+IT ||| IT ||| IT
+Arifmetika, algebra, geometriya ||| Арифметика, алгебра, геометрия ||| Arithmetic, algebra, geometry
+Grammatika, so‘z boyligi ||| Грамматика, словарный запас ||| Grammar, vocabulary
+Grammar, vocabulary ||| Грамматика, лексика ||| Grammar, vocabulary
+Gramer, kelimeler ||| Грамматика, слова ||| Grammar, words
+Hangul, so‘zlar, grammatika ||| Хангыль, слова, грамматика ||| Hangul, words, grammar
+Kompyuter savodxonligi, dasturlash ||| Компьютерная грамотность, программирование ||| Computer literacy, programming
+Fan ||| Предмет ||| Subject
+Fanim (battle yo‘nalishi) ||| Мой предмет (направление батла) ||| My subject (battle track)
+Yo‘nalish ||| Направление ||| Track
+Fanni tanlang ||| Выберите предмет ||| Choose a subject
+Qaysi fanni o‘qiysiz? ||| Какой предмет вы изучаете? ||| Which subject do you study?
+Qaysi fanni o‘qishingizni tanlang ||| Выберите предмет, который изучаете ||| Choose the subject you study
+
+## Hafta kunlari va oylar
+Du ||| Пн ||| Mon
+Se ||| Вт ||| Tue
+Ch ||| Ср ||| Wed
+Pa ||| Чт ||| Thu
+Ju ||| Пт ||| Fri
+Sh ||| Сб ||| Sat
+Ya ||| Вс ||| Sun
+Dushanba ||| Понедельник ||| Monday
+Seshanba ||| Вторник ||| Tuesday
+Chorshanba ||| Среда ||| Wednesday
+Payshanba ||| Четверг ||| Thursday
+Juma ||| Пятница ||| Friday
+Shanba ||| Суббота ||| Saturday
+Yakshanba ||| Воскресенье ||| Sunday
+Yanvar ||| Январь ||| January
+Fevral ||| Февраль ||| February
+Mart ||| Март ||| March
+Aprel ||| Апрель ||| April
+May ||| Май ||| May
+Iyun ||| Июнь ||| June
+Iyul ||| Июль ||| July
+Avgust ||| Август ||| August
+Sentabr ||| Сентябрь ||| September
+Oktabr ||| Октябрь ||| October
+Noyabr ||| Ноябрь ||| November
+Dekabr ||| Декабрь ||| December
+Toq kunlar (Du-Ch-Ju) ||| Нечётные дни (Пн-Ср-Пт) ||| Odd days (Mon-Wed-Fri)
+Juft kunlar (Se-Pa-Sh) ||| Чётные дни (Вт-Чт-Сб) ||| Even days (Tue-Thu-Sat)
+Har kuni (Du-Sh) ||| Каждый день (Пн-Сб) ||| Every day (Mon-Sat)
+
+## Kirish / ro'yxatdan o'tish
+Bilim — eng kuchli ||| Знания — самое сильное ||| Knowledge is the strongest
+qurol. ||| оружие. ||| weapon.
+Darslaringiz, davomatingiz, to‘lovlaringiz va yutuqlaringiz — barchasi bir joyda. ||| Ваши уроки, посещаемость, оплаты и достижения — всё в одном месте. ||| Your lessons, attendance, payments and achievements — all in one place.
+Dars jadvali va davomat ||| Расписание и посещаемость ||| Schedule and attendance
+Fanlar bo‘yicha battle ||| Батлы по предметам ||| Subject battles
+Coin yig‘ing va sovg‘a oling ||| Копите коины и получайте подарки ||| Earn coins, get gifts
+Reytingda birinchi bo‘ling ||| Станьте первым в рейтинге ||| Top the leaderboard
+Tizimga kirish ||| Вход в систему ||| Sign in
+Admin paneli ||| Панель администратора ||| Admin panel
+Ustozlar paneli ||| Панель преподавателей ||| Teacher panel
+Admin bergan login va parolni kiriting ||| Введите логин и пароль, выданные администратором ||| Enter the login and password given by the admin
+Login ||| Логин ||| Login
+Parol ||| Пароль ||| Password
+Kirish ||| Войти ||| Sign in
+Yashirish ||| Скрыть ||| Hide
+Ko‘rsatish ||| Показать ||| Show
+Xush kelibsiz! ||| Добро пожаловать! ||| Welcome!
+Xush kelibsiz, ||| Добро пожаловать, ||| Welcome,
+Kirishda xatolik ||| Ошибка входа ||| Sign-in error
+Hisobingiz yo‘qmi? ||| Нет аккаунта? ||| No account?
+Ariza qoldiring ||| Оставьте заявку ||| Leave a request
+Ro‘yxatdan o‘tish ||| Регистрация ||| Sign up
+Ism va telefoningizni qoldiring — admin siz bilan bog‘lanadi ||| Оставьте имя и телефон — администратор свяжется с вами ||| Leave your name and phone — the admin will contact you
+Ism familiya ||| Имя и фамилия ||| Full name
+Telefon raqam ||| Номер телефона ||| Phone number
+Telefon raqamni to‘liq kiriting ||| Введите номер телефона полностью ||| Enter the full phone number
+Ariza yuborish ||| Отправить заявку ||| Send request
+Login va parolingiz bormi? ||| Уже есть логин и пароль? ||| Already have a login?
+Arizangiz qabul qilindi! ||| Ваша заявка принята! ||| Your request has been received!
+Admin tez orada {phone} raqamiga qo‘ng‘iroq qiladi va sizga login hamda parol beradi. ||| Администратор скоро позвонит на номер {phone} и выдаст вам логин и пароль. ||| The admin will soon call {phone} and give you a login and password.
+Kirish sahifasiga ||| На страницу входа ||| To sign-in page
+Ism kamida 2 ta harf bo‘lsin ||| Имя должно содержать минимум 2 буквы ||| Name must be at least 2 letters
+
+## Navigatsiya
+Bosh sahifa ||| Главная ||| Home
+Darslarim ||| Мои уроки ||| My lessons
+To‘lovlar ||| Оплаты ||| Payments
+Battle ||| Батл ||| Battle
+Reyting ||| Рейтинг ||| Leaderboard
+Do‘kon ||| Магазин ||| Shop
+Coinlar ||| Коины ||| Coins
+Profil ||| Профиль ||| Profile
+Boshqaruv ||| Управление ||| Dashboard
+Arizalar ||| Заявки ||| Requests
+Guruhlar ||| Группы ||| Groups
+Buyurtmalar ||| Заказы ||| Orders
+Foydalanuvchilar ||| Пользователи ||| Users
+Ustozlar ||| Преподаватели ||| Teachers
+Battle savollari ||| Вопросы батлов ||| Battle questions
+Guruhlar · Davomat ||| Группы · Посещаемость ||| Groups · Attendance
+O‘quvchilar ||| Ученики ||| Students
+Men bergan coinlar ||| Выданные мной коины ||| Coins I gave
+Admin panel ||| Админ-панель ||| Admin panel
+Ustoz paneli ||| Панель преподавателя ||| Teacher panel
+ProLine boshqaruv paneli ||| Панель управления ProLine ||| ProLine control panel
+
+## Rollar
+O‘quvchi ||| Ученик ||| Student
+Ustoz ||| Преподаватель ||| Teacher
+Admin ||| Админ ||| Admin
+Adminlar ||| Админы ||| Admins
+Rolni o‘zgartirish ||| Изменить роль ||| Change role
+O‘z rolingizni o‘zgartira olmaysiz ||| Нельзя изменить свою роль ||| You can't change your own role
+Rol: O‘quvchi · Ustoz · Admin ||| Роль: Ученик · Преподаватель · Админ ||| Role: Student · Teacher · Admin
+{name} → {role} qilinsinmi? ||| Сделать {name} → {role}? ||| Make {name} → {role}?
+Admin hamma narsani boshqara oladi! ||| Админ может управлять всем! ||| An admin can manage everything!
+{name} endi: {role} ||| {name} теперь: {role} ||| {name} is now: {role}
+
+## Arizalar
+Ro‘yxatdan o‘tganlar shu yerga tushadi. Qo‘ng‘iroq qiling, so‘ng tasdiqlang — login va parol avtomatik yaratiladi. ||| Сюда попадают зарегистрировавшиеся. Позвоните, затем подтвердите — логин и пароль создадутся автоматически. ||| New sign-ups land here. Call them, then approve — the login and password are created automatically.
+Yangi ||| Новые ||| New
+Tasdiqlangan ||| Подтверждённые ||| Approved
+Rad etilgan ||| Отклонённые ||| Rejected
+Ariza yo‘q ||| Заявок нет ||| No requests
+Rad etish ||| Отклонить ||| Reject
+Tasdiqlash ||| Подтвердить ||| Approve
+Rad etildi ||| Отклонено ||| Rejected
+{name} arizasi rad etilsinmi? ||| Отклонить заявку {name}? ||| Reject {name}'s request?
+Ariza tasdiqlandi ||| Заявка подтверждена ||| Request approved
+Arizani tasdiqlash ||| Подтверждение заявки ||| Approve request
+Tasdiqlash va akkaunt ochish ||| Подтвердить и создать аккаунт ||| Approve and create account
+Akkaunt ochildi ||| Аккаунт создан ||| Account created
+Login (8 ta raqam) va parol (5 ta raqam) avtomatik yaratiladi. ||| Логин (8 цифр) и пароль (5 цифр) создаются автоматически. ||| The login (8 digits) and password (5 digits) are generated automatically.
+Parolni hozir yozib oling yoki yuboring — keyin uni ko‘rib bo‘lmaydi (faqat yangilash mumkin). ||| Запишите или отправьте пароль сейчас — потом его нельзя будет посмотреть (только сбросить). ||| Write down or send the password now — you won't be able to see it later (only reset it).
+Yangi parol ||| Новый пароль ||| New password
+{name} uchun yangi parol yaratilsinmi? Eski parol ishlamay qoladi. ||| Создать новый пароль для {name}? Старый пароль перестанет работать. ||| Create a new password for {name}? The old one will stop working.
+
+## O'quvchilar (admin)
+O‘quvchi qo‘shish ||| Добавить ученика ||| Add student
+O‘quvchi qo‘shildi ||| Ученик добавлен ||| Student added
+Yangi o‘quvchi ||| Новый ученик ||| New student
+O‘quvchini o‘zingiz qo‘shing yoki ro‘yxatdan o‘tganlarning rolini shu yerda o‘zgartiring ||| Добавляйте учеников сами или меняйте роль зарегистрированных здесь ||| Add students yourself or change registered users' roles here
++ / − : coin berish yoki olish (limitsiz) ||| + / − : выдать или забрать коины (без лимита) ||| + / − : give or take coins (no limit)
+Ism, login yoki telefon bo‘yicha qidirish ||| Поиск по имени, логину или телефону ||| Search by name, login or phone
+O‘quvchilarni yuklab bo‘lmadi ||| Не удалось загрузить учеников ||| Could not load students
+Guruh ||| Группа ||| Group
+Guruhsiz (keyin qo‘shaman) ||| Без группы (добавлю позже) ||| No group (add later)
+Bloklash ||| Заблокировать ||| Block
+Blokdan chiqarish ||| Разблокировать ||| Unblock
+Bloklandi ||| Заблокирован ||| Blocked
+Blokdan chiqarildi ||| Разблокирован ||| Unblocked
+
+## Coinlar
+Coin ||| Коин ||| Coin
+Coin berish ||| Выдать коины ||| Give coins
+Coin olish ||| Забрать коины ||| Take coins
+Bir martada ko‘pi bilan {n} coin berish yoki olish mumkin. ||| За один раз можно выдать или забрать не более {n} коинов. ||| You can give or take at most {n} coins at once.
+Ko‘pi bilan {n} coin ||| Не более {n} коинов ||| At most {n} coins
+balans: ||| баланс: ||| balance:
++{n} coin berish ||| Выдать +{n} коинов ||| Give +{n} coins
+−{n} coin olish ||| Забрать −{n} коинов ||| Take −{n} coins
+Miqdorni kiriting ||| Введите количество ||| Enter an amount
+Sababini yozing ||| Укажите причину ||| Enter a reason
+Sabab (o‘quvchi ko‘radi) ||| Причина (ученик увидит) ||| Reason (the student will see it)
+Darsda faol qatnashdi ||| Активно работал на уроке ||| Was active in class
+Uy vazifasini bajardi ||| Выполнил домашнее задание ||| Did the homework
+Testdan yaxshi natija ||| Хороший результат теста ||| Good test result
+Intizom buzildi ||| Нарушение дисциплины ||| Broke discipline
+Darsdagi faollik uchun coin bering yoki intizom uchun oling ||| Выдавайте коины за активность на уроке или забирайте за дисциплину ||| Give coins for class activity or take them for discipline
+Hali coin berilmagan ||| Коины ещё не выдавались ||| No coins given yet
+Oxirgi 100 ta amal ||| Последние 100 операций ||| Last 100 actions
+Jami: ||| Итого: ||| Total:
+Bergan coin ||| Выдано коинов ||| Coins given
+Amallar ||| Операции ||| Actions
+Coin balansi ||| Баланс коинов ||| Coin balance
+Coinlarim ||| Мои коины ||| My coins
+Coin tarixi ||| История коинов ||| Coin history
+Jami balans ||| Общий баланс ||| Total balance
+Balans va tranzaksiyalar tarixi ||| Баланс и история транзакций ||| Balance and transaction history
+Tranzaksiya ||| Транзакция ||| Transaction
+Tranzaksiyalar ||| Транзакции ||| Transactions
+Tranzaksiya tarixi yo‘q. ||| Истории транзакций нет. ||| No transaction history.
+Battle o‘ynab coin yig‘ish ||| Играйте в батлы и копите коины ||| Play battles to earn coins
+Do‘konda sarflang ||| Тратьте в магазине ||| Spend in the shop
+Do‘konga o‘tish ||| В магазин ||| Go to shop
+Coinlaringizni sarflang ||| Тратьте свои коины ||| Spend your coins
+O‘quvchilardagi coin ||| Коины у учеников ||| Coins held by students
+
+## Ustozlar
+Ustoz qo‘shish ||| Добавить преподавателя ||| Add teacher
+Ustoz qo‘shildi ||| Преподаватель добавлен ||| Teacher added
+Yangi ustoz ||| Новый преподаватель ||| New teacher
+Ustoz o‘chirildi ||| Преподаватель удалён ||| Teacher removed
+Hali ustoz qo‘shilmagan ||| Преподаватели ещё не добавлены ||| No teachers yet
+Ustozlar ||| Преподаватели ||| Teachers
+paneliga kirib o‘quvchilarga coin beradi ||| панель и выдают ученикам коины ||| panel and give students coins
+{name} ustozlikdan olinsinmi? U panelga kira olmaydi. ||| Снять {name} с роли преподавателя? Он(а) не сможет войти в панель. ||| Remove {name} as a teacher? They won't be able to access the panel.
+Ustoz biriktirilmagan ||| Преподаватель не назначен ||| No teacher assigned
+
+## Guruhlar
+Guruh oching, ustoz va dars vaqtini belgilang, o‘quvchilarni qo‘shing ||| Откройте группу, назначьте преподавателя и время занятий, добавьте учеников ||| Create a group, set the teacher and lesson time, add students
+Guruh ochish ||| Открыть группу ||| Create group
+Guruh ochildi ||| Группа открыта ||| Group created
+Yangi guruh ||| Новая группа ||| New group
+Guruhni tahrirlash ||| Редактировать группу ||| Edit group
+Guruh o‘chirildi ||| Группа удалена ||| Group deleted
+Hali guruh ochilmagan ||| Группы ещё не открыты ||| No groups yet
+Guruh nomi (masalan: Ingliz A1 — 14:00) ||| Название группы (напр.: Английский A1 — 14:00) ||| Group name (e.g. English A1 — 14:00)
+Dars kunlari ||| Дни занятий ||| Lesson days
+Kamida bitta dars kunini tanlang ||| Выберите хотя бы один день занятий ||| Choose at least one lesson day
+Boshlanish ||| Начало ||| Start
+Tugash ||| Конец ||| End
+Tugash vaqti boshlanishdan keyin bo‘lsin ||| Время окончания должно быть позже начала ||| End time must be after start time
+Oylik to‘lov (so‘m) ||| Ежемесячная оплата (сум) ||| Monthly fee (UZS)
+Xona ||| Кабинет ||| Room
+2-xona ||| Кабинет 2 ||| Room 2
+Guruh boshlangan sana ||| Дата начала группы ||| Group start date
+Tanlanmagan ||| Не выбран ||| Not selected
+"{name}" guruhi o‘chirilsinmi? Davomat tarixi ham o‘chadi. ||| Удалить группу «{name}»? История посещаемости тоже удалится. ||| Delete group "{name}"? Attendance history will be deleted too.
+Guruh o‘quvchilari ||| Ученики группы ||| Group students
+Mavjud o‘quvchini qidirish (ism yoki email) ||| Найти существующего ученика (имя или логин) ||| Find an existing student (name or login)
+Guruhda ||| В группе ||| In group
+Guruhda hali o‘quvchi yo‘q ||| В группе пока нет учеников ||| No students in the group yet
+Guruhdan chiqarish ||| Убрать из группы ||| Remove from group
+{name} qo‘shildi ||| {name} добавлен(а) ||| {name} added
+{name} guruhdan chiqarilsinmi? ||| Убрать {name} из группы? ||| Remove {name} from the group?
+{n} o‘quvchi ||| {n} учеников ||| {n} students
+{n} ta o‘quvchi ||| {n} учеников ||| {n} students
+Guruhlarim ||| Мои группы ||| My groups
+Bugun dars ||| Сегодня урок ||| Lesson today
+Bugun dars yo‘q ||| Сегодня уроков нет ||| No lessons today
+Bugun {n} ta guruhda dars bor — guruhni ochib davomat qiling ||| Сегодня уроки в {n} группах — откройте группу и отметьте посещаемость ||| {n} groups have lessons today — open a group and take attendance
+Sizga hali guruh biriktirilmagan. Admin guruh ochib sizni ustoz qilib belgilaydi. ||| Вам ещё не назначена группа. Администратор откроет группу и назначит вас преподавателем. ||| No group is assigned to you yet. The admin will create a group and assign you as the teacher.
+
+## Davomat
+Davomat ||| Посещаемость ||| Attendance
+Davomatni yuklab bo‘lmadi ||| Не удалось загрузить посещаемость ||| Could not load attendance
+Bugungi dars ||| Сегодняшний урок ||| Today's lesson
+Dars kuni ||| День занятия ||| Lesson day
+Qolganlar keldi ||| Остальные пришли ||| Mark the rest present
+Hammaga belgi qo‘yilgan ||| Все уже отмечены ||| Everyone is already marked
+Kelajakdagi dars uchun davomat qilib bo‘lmaydi ||| Нельзя отмечать посещаемость будущего урока ||| You can't take attendance for a future lesson
+Bu oyda dars kunlari yo‘q (jadval belgilanmagan) ||| В этом месяце нет занятий (расписание не задано) ||| No lessons this month (no schedule set)
+Katakni bosing: bo‘sh → ✓ keldi → ✗ kelmadi → bo‘sh. Kelajakdagi kunlar yopiq. ||| Нажмите на ячейку: пусто → ✓ пришёл → ✗ не пришёл → пусто. Будущие дни закрыты. ||| Tap a cell: empty → ✓ present → ✗ absent → empty. Future days are locked.
+Keldi ||| Пришёл ||| Present
+Kelmadi ||| Не пришёл ||| Absent
+Dars jadvali va davomatingiz ||| Расписание и ваша посещаемость ||| Your schedule and attendance
+Siz hali guruhga qo‘shilmagansiz ||| Вы ещё не добавлены в группу ||| You haven't been added to a group yet
+Siz hali guruhga qo‘shilmagansiz. Admin sizni guruhga qo‘shadi. ||| Вы ещё не добавлены в группу. Администратор добавит вас. ||| You haven't been added to a group yet. The admin will add you.
+
+## To'lovlar
+Online (Payme / Click) to‘lovlar avtomatik tushadi, naqdini qo‘lda kiriting ||| Онлайн-оплаты (Payme / Click) поступают автоматически, наличные вносите вручную ||| Online payments (Payme / Click) arrive automatically, enter cash manually
+Tushum ||| Поступления ||| Revenue
+To‘lovlar soni ||| Количество оплат ||| Number of payments
+Qarzdorlar ||| Должники ||| Debtors
+Qarzdorlar ({n}) ||| Должники ({n}) ||| Debtors ({n})
+To‘lovlar tarixi ||| История оплат ||| Payment history
+🎉 Bu oy uchun qarzdor yo‘q ||| 🎉 В этом месяце должников нет ||| 🎉 No debtors this month
+to‘lagan: ||| оплачено: ||| paid:
+to‘langan: ||| оплачено: ||| paid:
+Qabul qilish ||| Принять ||| Accept
+Bu oyda to‘lov yo‘q ||| В этом месяце оплат нет ||| No payments this month
+Summa ||| Сумма ||| Amount
+Summa (so‘m) ||| Сумма (сум) ||| Amount (UZS)
+Usul ||| Способ ||| Method
+Naqd ||| Наличные ||| Cash
+Karta ||| Карта ||| Card
+Karta (terminal) ||| Карта (терминал) ||| Card (terminal)
+To‘langan ||| Оплачено ||| Paid
+Kutilmoqda ||| Ожидается ||| Pending
+Bekor ||| Отменено ||| Cancelled
+To‘lov qabul qilish ||| Приём оплаты ||| Accept payment
+To‘lov qabul qilindi ||| Оплата принята ||| Payment accepted
+O‘quvchi: ||| Ученик: ||| Student:
+Guruh: ||| Группа: ||| Group:
+Oy: ||| Месяц: ||| Month:
+Izoh (ixtiyoriy) ||| Комментарий (необязательно) ||| Note (optional)
+To‘lovlarni yuklab bo‘lmadi ||| Не удалось загрузить оплаты ||| Could not load payments
+Oylik to‘lovni Payme yoki Click orqali online qiling ||| Оплачивайте ежемесячно онлайн через Payme или Click ||| Pay your monthly fee online via Payme or Click
+To‘lanishi kerak ||| К оплате ||| Amount due
+Qarz yo‘q ✓ ||| Долгов нет ✓ ||| No debt ✓
+To‘lash ||| Оплатить ||| Pay
+Online to‘lov ||| Онлайн-оплата ||| Online payment
+{sum} to‘lash ||| Оплатить {sum} ||| Pay {sum}
+To‘lov {provider} sahifasida xavfsiz amalga oshiriladi ||| Оплата безопасно проходит на странице {provider} ||| Payment is processed securely on the {provider} page
+To‘lov qabul qilindi! Rahmat 🎉 ||| Оплата принята! Спасибо 🎉 ||| Payment received! Thank you 🎉
+To‘lov bekor qilindi ||| Оплата отменена ||| Payment cancelled
+To‘lovni boshlab bo‘lmadi ||| Не удалось начать оплату ||| Could not start the payment
+
+## Do'kon va buyurtmalar
+Coinlaringizga sovg‘a oling. Admin tasdiqlagach beriladi. ||| Получайте подарки за коины. Выдаются после подтверждения администратора. ||| Get gifts for your coins. They're handed out after admin approval.
+Battle'da yutgan coinlar evaziga do‘kondan sovg‘a oling ||| Обменивайте выигранные в батлах коины на подарки ||| Trade coins won in battles for gifts
+Do‘kon bo‘sh ||| Магазин пуст ||| The shop is empty
+Hozircha do‘konda mahsulot yo‘q ||| В магазине пока нет товаров ||| No products in the shop yet
+Tez orada qo‘shiladi — coin yig‘ishda davom eting! ||| Скоро появятся — продолжайте копить коины! ||| Coming soon — keep earning coins!
+Sotib olish ||| Купить ||| Buy
+Sotib olishda xatolik ||| Ошибка при покупке ||| Purchase error
+Sotib olgandan keyin ||| После покупки ||| After purchase
+So‘rov adminga boradi. Rad etilsa coin to‘liq qaytariladi. ||| Запрос уходит администратору. При отказе коины вернутся полностью. ||| The request goes to the admin. If rejected, coins are fully refunded.
+So‘rov adminga yuborildi ||| Запрос отправлен администратору ||| Request sent to the admin
+Coin yetarli emas ||| Недостаточно коинов ||| Not enough coins
+Coin yetarli emas. Battle o‘ynab coin yig‘ing! ||| Недостаточно коинов. Играйте в батлы и копите! ||| Not enough coins. Play battles to earn more!
+Qolmagan ||| Нет в наличии ||| Out of stock
+Mening buyurtmalarim ||| Мои заказы ||| My orders
+Admin ko‘rib chiqmoqda ||| На рассмотрении ||| Under review
+Berildi ||| Выдано ||| Handed out
+Berilgan ||| Выданные ||| Handed out
+Rad etildi · coin qaytarildi ||| Отклонено · коины возвращены ||| Rejected · coins refunded
+Sabab: ||| Причина: ||| Reason:
+O‘quvchi sotib olganda coin band qilinadi. Qabul qilsangiz — mahsulot beriladi, rad etsangiz — coin qaytadi. ||| При покупке коины резервируются. Примете — товар выдаётся, отклоните — коины вернутся. ||| Coins are reserved when a student buys. Accept to hand out the item, reject to refund the coins.
+Buyurtma yo‘q ||| Заказов нет ||| No orders
+Yangi buyurtma yo‘q ||| Новых заказов нет ||| No new orders
+Yangi buyurtma yo‘q ✓ ||| Новых заказов нет ✓ ||| No new orders ✓
+{n} ta yangi buyurtma ||| Новых заказов: {n} ||| {n} new orders
+Rad etish sababi (ixtiyoriy, o‘quvchi ko‘radi): ||| Причина отказа (необязательно, ученик увидит): ||| Reason for rejection (optional, the student will see it):
+Qabul qilindi — mahsulotni o‘quvchiga bering ||| Принято — выдайте товар ученику ||| Accepted — hand the item to the student
+Rad etildi, coin qaytarildi ||| Отклонено, коины возвращены ||| Rejected, coins refunded
+O‘quvchilar coinlariga sotib oladigan mahsulotlar ||| Товары, которые ученики покупают за коины ||| Products students buy with coins
+Mahsulot ||| Товар ||| Product
+Mahsulot qo‘shish ||| Добавить товар ||| Add product
+Mahsulot qo‘shildi ||| Товар добавлен ||| Product added
+Mahsulotni tahrirlash ||| Редактировать товар ||| Edit product
+Yangi mahsulot ||| Новый товар ||| New product
+Birinchi mahsulotni qo‘shing ||| Добавьте первый товар ||| Add the first product
+Nomi (masalan: ProLine futbolka) ||| Название (напр.: футболка ProLine) ||| Name (e.g. ProLine T-shirt)
+Nomini kiriting ||| Введите название ||| Enter a name
+Tavsif (ixtiyoriy) ||| Описание (необязательно) ||| Description (optional)
+Narxi ||| Цена ||| Price
+Narxi (coin) ||| Цена (коины) ||| Price (coins)
+Soni (dona) ||| Количество (шт.) ||| Quantity (pcs)
+Sotuvda (o‘quvchilarga ko‘rinadi) ||| В продаже (видно ученикам) ||| On sale (visible to students)
+Qolmagan — o‘quvchilar sotib ololmaydi ||| Нет в наличии — ученики не смогут купить ||| Out of stock — students can't buy it
+Rasm yuklash ||| Загрузить фото ||| Upload image
+bosing yoki shu yerga tashlang ||| нажмите или перетащите сюда ||| click or drop here
+Faqat rasm fayl tanlang ||| Выберите только изображение ||| Choose an image file only
+Rasm formati noto‘g‘ri ||| Неверный формат изображения ||| Invalid image format
+Rasmni o‘qib bo‘lmadi ||| Не удалось прочитать изображение ||| Could not read the image
+"{name}" o‘chirilsinmi? ||| Удалить «{name}»? ||| Delete "{name}"?
+
+## Battle
+1 vs 1 Battle ||| Батл 1 на 1 ||| 1 vs 1 Battle
+Bilimingni sina, ||| Проверь свои знания, ||| Test your knowledge,
+raqibni yeng! ||| победи соперника! ||| beat your rival!
+O‘z faningni tanla va boshqa o‘quvchi bilan bellash. 5 ta savol, har biriga 20 soniya. Tez va to‘g‘ri javob ko‘proq ball beradi. ||| Выбери свой предмет и сразись с другим учеником. 5 вопросов, по 20 секунд на каждый. Быстрый и верный ответ даёт больше очков. ||| Pick your subject and compete with another student. 5 questions, 20 seconds each. Fast, correct answers score more.
+5 savol ||| 5 вопросов ||| 5 questions
+20 soniya ||| 20 секунд ||| 20 seconds
+G‘olibga +20 coin ||| Победителю +20 коинов ||| +20 coins to the winner
++30 XP ||| +30 XP ||| +30 XP
+Battle boshlash ||| Начать батл ||| Start battle
+Battle boshlashda xatolik ||| Ошибка запуска батла ||| Error starting the battle
+{subject}: raqib bilan ||| {subject}: с соперником ||| {subject}: vs opponent
+Bot bilan mashq ||| Тренировка с ботом ||| Practice with bot
+Bot bilan o‘ynash ||| Играть с ботом ||| Play with bot
+Botdan yutsangiz: +5 coin, +10 XP ||| Победа над ботом: +5 коинов, +10 XP ||| Beat the bot: +5 coins, +10 XP
+{n} ta o‘yinchi raqib kutmoqda ||| Соперника ждут игроков: {n} ||| {n} players waiting for an opponent
+Hozir kutayotgan raqib yo‘q ||| Сейчас никто не ждёт соперника ||| No one is waiting right now
+Raqib topilmasa, bot bilan mashq qilishingiz mumkin ||| Если соперник не найдётся, можно потренироваться с ботом ||| If no opponent is found, you can practice with the bot
+Raqib qidirilmoqda... ||| Поиск соперника... ||| Looking for an opponent...
+{subject} fanidan raqib kutilmoqda. Sahifani yopmang. ||| Ждём соперника по предмету «{subject}». Не закрывайте страницу. ||| Waiting for an opponent in {subject}. Don't close the page.
+Raqib ||| Соперник ||| Opponent
+Raqib javoblarini kutyapmiz ({done}/{total}) ||| Ждём ответы соперника ({done}/{total}) ||| Waiting for the opponent's answers ({done}/{total})
+Siz tugatdingiz! ||| Вы закончили! ||| You're done!
+To‘g‘ri! +{n} ball ||| Верно! +{n} очков ||| Correct! +{n} points
+Noto‘g‘ri ||| Неверно ||| Wrong
+Vaqt tugadi ||| Время вышло ||| Time's up
+vaqt tugadi ||| время вышло ||| time's up
+To‘g‘ri javob ||| Правильный ответ ||| Correct answer
+To‘g‘ri javob: ||| Правильный ответ: ||| Correct answer:
+Javob yuborilmadi ||| Ответ не отправлен ||| Answer not sent
+Sizniki: ||| Ваш: ||| Yours:
+G‘alaba! ||| Победа! ||| Victory!
+G‘alaba ||| Победа ||| Win
+G'alaba ||| Победа ||| Win
+Mag‘lubiyat ||| Поражение ||| Defeat
+Mag'lubiyat ||| Поражение ||| Defeat
+Durang ||| Ничья ||| Draw
+{me}/{total} to‘g‘ri javob · raqib {op}/{total} ||| {me}/{total} верных ответов · соперник {op}/{total} ||| {me}/{total} correct · opponent {op}/{total}
+Javoblar tahlili ||| Разбор ответов ||| Answer review
+Yana o‘ynash ||| Играть ещё ||| Play again
+Battle sahifasi ||| Страница батлов ||| Battle page
+Battle sahifasiga qaytish ||| Вернуться к батлам ||| Back to battles
+Battle topilmadi ||| Батл не найден ||| Battle not found
+Bu battle bekor qilingan. ||| Этот батл отменён. ||| This battle was cancelled.
+Oxirgi battle'lar ||| Последние батлы ||| Recent battles
+Hali battle o‘ynamagansiz. ||| Вы ещё не играли в батлы. ||| You haven't played any battles yet.
+Hali battle o‘ynamagansiz. Birinchisini boshlang! ||| Вы ещё не играли в батлы. Начните первый! ||| You haven't played any battles yet. Start your first!
+Hali battle bo‘lmagan ||| Батлов ещё не было ||| No battles yet
+Birinchi battle ||| Первый батл ||| First battle
+Battle'lar ||| Батлы ||| Battles
+G‘alabalar ||| Победы ||| Wins
+Mag‘lubiyatlar ||| Поражения ||| Losses
+G‘alaba foizi ||| Процент побед ||| Win rate
+{n} g‘alaba ||| {n} побед ||| {n} wins
+Umumiy natija ||| Общий результат ||| Overall result
+Tajriba ||| Опыт ||| Experience
+Tajriba (XP) ||| Опыт (XP) ||| Experience (XP)
+Reyting: #{n} ||| Рейтинг: #{n} ||| Rank: #{n}
+Reyting o‘rni ||| Место в рейтинге ||| Rank
+Bugun kim bilan bellashamiz? Battle o‘yna — coin va XP yig‘. ||| С кем сразимся сегодня? Играй в батлы — копи коины и XP. ||| Who are we battling today? Play battles — earn coins and XP.
+Salom, ||| Привет, ||| Hi,
+Mening kursim ||| Мой курс ||| My course
+ProLine o‘quvchilarining eng yaxshilari ||| Лучшие ученики ProLine ||| ProLine's best students
+Hozircha reytingda hech kim yo‘q ||| В рейтинге пока никого нет ||| Nobody on the leaderboard yet
+
+## Battle savollari (admin)
+Savollar ||| Вопросы ||| Questions
+{n} ta bot o‘yini ||| Игр с ботом: {n} ||| {n} bot games
+Savollarni boshqarish ||| Управление вопросами ||| Manage questions
+Savol ||| Вопрос ||| Question
+Yangi savol ||| Новый вопрос ||| New question
+Savolni tahrirlash ||| Редактировать вопрос ||| Edit question
+Savol matni ||| Текст вопроса ||| Question text
+Savol matnini kiriting ||| Введите текст вопроса ||| Enter the question text
+Savol matni bo‘yicha qidirish ||| Поиск по тексту вопроса ||| Search question text
+Savol qo‘shildi ||| Вопрос добавлен ||| Question added
+Savollarni yuklab bo‘lmadi ||| Не удалось загрузить вопросы ||| Could not load questions
+"{text}" savolini o‘chirasizmi? ||| Удалить вопрос «{text}»? ||| Delete question "{text}"?
+Savollar yo‘q. “Yangi savol” tugmasi orqali qo‘shing yoki backend'da ||| Вопросов нет. Добавьте их кнопкой «Новый вопрос» или в бэкенде ||| No questions. Add them with the "New question" button or run in the backend
+ni ishga tushiring. ||| запустите. ||| .
+Har bir yo‘nalishda kamida 5 ta faol savol bo‘lishi kerak ||| В каждом направлении должно быть не меньше 5 активных вопросов ||| Each track needs at least 5 active questions
+Qo‘shimcha matn / misol (ixtiyoriy) ||| Доп. текст / пример (необязательно) ||| Extra text / example (optional)
+Masalan: matn parchasi yoki misol ||| Например: отрывок текста или пример ||| E.g. a text excerpt or an example
+Variantlar (to‘g‘ri javobni belgilang) ||| Варианты (отметьте правильный) ||| Options (mark the correct one)
+Variant qo‘shish ||| Добавить вариант ||| Add option
+Barcha variantlarni to‘ldiring ||| Заполните все варианты ||| Fill in all options
+Javob: ||| Ответ: ||| Answer:
+Qiyinlik ||| Сложность ||| Difficulty
+Oson ||| Лёгкий ||| Easy
+O‘rta ||| Средний ||| Medium
+Qiyin ||| Сложный ||| Hard
+Faol (battle'larda chiqadi) ||| Активен (появляется в батлах) ||| Active (appears in battles)
+Yo‘nalishlar bo‘yicha o‘quvchilar ||| Ученики по направлениям ||| Students by track
+
+## Profil
+Profil saqlandi ||| Профиль сохранён ||| Profile saved
+
+## Backend xabarlari
+Admin access required ||| Требуется доступ администратора ||| Admin access required
+Admin parolini bu yerda o‘zgartirib bo‘lmaydi ||| Пароль администратора здесь изменить нельзя ||| The admin password can't be changed here
+Adminni bloklab bo'lmaydi ||| Нельзя заблокировать администратора ||| An admin can't be blocked
+Akkauntingiz bloklangan ||| Ваш аккаунт заблокирован ||| Your account is blocked
+Your account has been blocked ||| Ваш аккаунт заблокирован ||| Your account has been blocked
+Ariza topilmadi ||| Заявка не найдена ||| Request not found
+Arizangiz allaqachon yuborilgan. Admin tez orada bog‘lanadi ||| Ваша заявка уже отправлена. Администратор скоро свяжется с вами ||| Your request has already been sent. The admin will contact you soon
+Asosiy admin rolini o'zgartirib bo'lmaydi ||| Нельзя изменить роль главного администратора ||| The main admin's role can't be changed
+Battle bekor qilindi ||| Батл отменён ||| Battle cancelled
+Battle faol emas ||| Батл не активен ||| The battle is not active
+Battle'ni bekor qilib bo'lmaydi ||| Батл нельзя отменить ||| The battle can't be cancelled
+Bu ariza allaqachon ko‘rib chiqilgan ||| Эта заявка уже рассмотрена ||| This request has already been handled
+Bu bo'limga ruxsatingiz yo'q ||| У вас нет доступа к этому разделу ||| You don't have access to this section
+Bu guruh sizga biriktirilmagan ||| Эта группа вам не назначена ||| This group isn't assigned to you
+Bu kun guruhning dars kuni emas ||| В этот день у группы нет занятия ||| This isn't a lesson day for the group
+Bu oy to‘langan ||| Этот месяц оплачен ||| This month is paid
+Bu oy uchun to‘lov yo‘q ||| За этот месяц оплаты нет ||| No payment due for this month
+Buyurtma topilmadi yoki allaqachon ko'rib chiqilgan ||| Заказ не найден или уже рассмотрен ||| Order not found or already handled
+Coin miqdori 0 dan farqli butun son bo'lishi kerak ||| Количество коинов должно быть целым числом, не равным 0 ||| The coin amount must be a non-zero integer
+Dars kunlarini tanlang ||| Выберите дни занятий ||| Choose lesson days
+Dars vaqtini to‘g‘ri kiriting ||| Введите корректное время занятия ||| Enter a valid lesson time
+Foydalanuvchi topilmadi ||| Пользователь не найден ||| User not found
+User not found ||| Пользователь не найден ||| User not found
+Guruh nomi majburiy ||| Название группы обязательно ||| Group name is required
+Guruh topilmadi ||| Группа не найдена ||| Group not found
+Insufficient balance ||| Недостаточно средств ||| Insufficient balance
+Invalid token ||| Недействительный токен ||| Invalid token
+Token expired ||| Срок действия сессии истёк ||| Session expired
+Ismni kiriting ||| Введите имя ||| Enter a name
+Joriy parol majburiy ||| Текущий пароль обязателен ||| Current password is required
+Login yoki parol noto'g'ri ||| Неверный логин или пароль ||| Wrong login or password
+Loginni kiriting ||| Введите логин ||| Enter your login
+Parolni kiriting ||| Введите пароль ||| Enter your password
+Ma'lumotlar bazasiga ulanib bo'lmadi. Birozdan keyin qayta urinib ko'ring. ||| Не удалось подключиться к базе данных. Попробуйте чуть позже. ||| Couldn't connect to the database. Please try again shortly.
+Mahsulot o'chirildi ||| Товар удалён ||| Product deleted
+Mahsulot qolmagan yoki sotuvda emas ||| Товар закончился или снят с продажи ||| The product is out of stock or not on sale
+Mahsulot topilmadi ||| Товар не найден ||| Product not found
+Ma’lumot noto‘g‘ri ||| Неверные данные ||| Invalid data
+Ma’lumot yo‘q ||| Нет данных ||| No data
+Not authorized ||| Нет доступа ||| Not authorized
+Not authorized to access this route ||| Нет доступа ||| Not authorized
+Noto'g'ri fan tanlandi ||| Выбран неверный предмет ||| Invalid subject selected
+Noto'g'ri qiymat ||| Неверное значение ||| Invalid value
+Noto'g'ri rol ||| Неверная роль ||| Invalid role
+O'quvchi topilmadi ||| Ученик не найден ||| Student not found
+O‘quvchi topilmadi ||| Ученик не найден ||| Student not found
+O'quvchida yetarli coin yo'q ||| У ученика недостаточно коинов ||| The student doesn't have enough coins
+O'zingizning rolingizni o'zgartira olmaysiz ||| Нельзя изменить свою роль ||| You can't change your own role
+Online to‘lov hozircha sozlanmagan ||| Онлайн-оплата пока не настроена ||| Online payment isn't set up yet
+Oy noto‘g‘ri ||| Неверный месяц ||| Invalid month
+O‘quvchi bu guruhda emas ||| Ученика нет в этой группе ||| The student isn't in this group
+Rasm formati noto'g'ri ||| Неверный формат изображения ||| Invalid image format
+Resource not found ||| Не найдено ||| Not found
+Route not found ||| Не найдено ||| Not found
+Sana noto‘g‘ri ||| Неверная дата ||| Invalid date
+Savol o'chirildi ||| Вопрос удалён ||| Question deleted
+Savol tartibi buzildi ||| Нарушен порядок вопросов ||| Question order is broken
+Savol topilmadi ||| Вопрос не найден ||| Question not found
+Siz allaqachon barcha savollarga javob bergansiz ||| Вы уже ответили на все вопросы ||| You've already answered all questions
+Siz bu battle ishtirokchisi emassiz ||| Вы не участник этого батла ||| You're not a participant in this battle
+So'rovingiz adminga yuborildi. Tasdiqlangach mahsulot beriladi. ||| Ваш запрос отправлен администратору. После подтверждения товар будет выдан. ||| Your request was sent to the admin. The item will be handed out once approved.
+Soni 0 dan kam bo‘lishi mumkin emas ||| Количество не может быть меньше 0 ||| Quantity can't be below 0
+Summani kiriting ||| Введите сумму ||| Enter an amount
+Telefon raqam noto'g'ri ||| Неверный номер телефона ||| Invalid phone number
+Telefon raqamni kiriting ||| Введите номер телефона ||| Enter a phone number
+To‘lov tizimini tanlang ||| Выберите платёжную систему ||| Choose a payment system
+To‘lov usuli noto‘g‘ri ||| Неверный способ оплаты ||| Invalid payment method
+Ustoz o'chirildi ||| Преподаватель удалён ||| Teacher removed
+Ustoz topilmadi ||| Преподаватель не найден ||| Teacher not found
+Variantlar soni 2 tadan 6 tagacha bo'lishi kerak ||| Вариантов должно быть от 2 до 6 ||| There must be 2 to 6 options
+Yangi parol kamida 5 ta belgidan iborat bo`lsin ||| Новый пароль должен содержать минимум 5 символов ||| The new password must be at least 5 characters
+Password updated ||| Пароль обновлён ||| Password updated
+Validation error ||| Ошибка проверки данных ||| Validation error
+oy ||| мес. ||| mo
+
+## Ustoz limiti va fani
+Barcha guruhlarim ||| Все мои группы ||| All my groups
+2 haftalik limit ||| Лимит на 2 недели ||| 2-week limit
+{n} coin qoldi ||| осталось {n} коинов ||| {n} coins left
+{used} / {total} berildi · {date} gacha ||| выдано {used} / {total} · до {date} ||| {used} / {total} given · until {date}
+Coin olib qo‘yish limitga ta’sir qilmaydi. Yangi davrda limit yana {n} ga tiklanadi. ||| Списание коинов не влияет на лимит. В новом периоде лимит снова станет {n}. ||| Taking coins doesn't affect the limit. It resets to {n} in the next period.
+Bu o‘quvchi sizning guruhingizda emas ||| Этот ученик не в вашей группе ||| This student isn't in your group
+{subject} ustozi ||| Преподаватель: {subject} ||| {subject} teacher
+Qaysi fandan dars beradi? ||| Какой предмет ведёт? ||| Which subject do they teach?
+Ustoz qaysi fandan dars berishini tanlang ||| Выберите предмет преподавателя ||| Choose the teacher's subject
+Ustozni tahrirlash ||| Редактировать преподавателя ||| Edit teacher
+Fan o‘zgarsa, ustoz boshqa fandagi guruhlardan olib tashlanadi. Davom etilsinmi? ||| При смене предмета преподаватель будет снят с групп другого предмета. Продолжить? ||| Changing the subject removes the teacher from groups of other subjects. Continue?
+Bu fanga ustoz yo‘q — avval “Ustozlar” bo‘limida qo‘shing ||| Для этого предмета нет преподавателя — сначала добавьте его в разделе «Преподаватели» ||| No teacher for this subject — add one in "Teachers" first
+Bu ustoz boshqa fandan dars beradi — guruh faniga mos ustozni tanlang ||| Этот преподаватель ведёт другой предмет — выберите подходящего ||| This teacher teaches another subject — choose a matching teacher
+
+## Davomat vaqti, eslatmalar, ro'yxatdan o'tish
+Davomat faqat dars kuni, dars vaqtida ({time}) qilinadi ||| Посещаемость отмечается только в день и во время урока ({time}) ||| Attendance can only be taken on the lesson day, during the lesson ({time})
+Davomat dars boshlanganda ochiladi ({time}) ||| Посещаемость откроется в начале урока ({time}) ||| Attendance opens when the lesson starts ({time})
+Dars tugadi — davomat yopildi ||| Урок закончился — посещаемость закрыта ||| Lesson is over — attendance is closed
+Dars ketyapti — davomat {time} gacha ochiq ||| Идёт урок — посещаемость открыта до {time} ||| Lesson in progress — attendance open until {time}
+{name} darsi {n} daqiqadan keyin boshlanadi ||| Урок «{name}» начнётся через {n} мин. ||| {name} starts in {n} min
+{name} darsi boshlandi! ||| Урок «{name}» начался! ||| {name} has started!
+Dars {time} da. Davomat dars vaqtida ochiladi. ||| Урок в {time}. Посещаемость откроется во время урока. ||| Lesson at {time}. Attendance opens during the lesson.
+Davomatni hozir belgilang — {time} gacha ochiq. ||| Отметьте посещаемость сейчас — открыто до {time}. ||| Take attendance now — open until {time}.
+Dars vaqti: {time}. Kechikmang! ||| Время урока: {time}. Не опаздывайте! ||| Lesson time: {time}. Don't be late!
+Yangi davrda limit yana {n} ga tiklanadi. ||| В новом периоде лимит снова станет {n}. ||| The limit resets to {n} in the next period.
+Barcha fanlar ||| Все предметы ||| All subjects
+Faqat ro‘yxatdan o‘tgan o‘quvchilarni qo‘shish mumkin. Yangi o‘quvchi “Arizalar” orqali keladi. ||| Можно добавлять только зарегистрированных учеников. Новые ученики приходят через «Заявки». ||| Only registered students can be added. New students come through "Applications".
+O‘quvchi topilmadi ||| Ученик не найден ||| Student not found
+Ro‘yxatdan o‘tganlar. Yangi o‘quvchilar “Arizalar” bo‘limi orqali qo‘shiladi. ||| Зарегистрированные пользователи. Новые ученики добавляются через «Заявки». ||| Registered users. New students are added via "Applications".
++ : coin berish (limitsiz) ||| + : выдать коины (без лимита) ||| + : give coins (no limit)
+Login va parol olish uchun ProLine o‘quv markaziga kelib, admin bilan uchrashing. ||| Чтобы получить логин и пароль, приходите в учебный центр ProLine и встретьтесь с администратором. ||| To get your login and password, come to the ProLine learning center and meet the admin.
+Admin arizangizni ko‘rib, {phone} raqamiga qo‘ng‘iroq qiladi ||| Администратор рассмотрит заявку и позвонит на {phone} ||| The admin reviews your application and calls {phone}
+Markazga kelib admin bilan uchrashasiz ||| Вы приходите в центр и встречаетесь с администратором ||| You come to the center and meet the admin
+Admin sizga login va parol beradi — shu bilan saytga kirasiz ||| Администратор выдаст логин и пароль — с ними вы войдёте на сайт ||| The admin gives you a login and password to sign in
+Coin miqdori musbat butun son bo'lishi kerak ||| Количество коинов должно быть положительным целым числом ||| Coin amount must be a positive whole number
+
+## Premium
+ProLine Premium faollashtirildi 👑 ||| ProLine Premium активирован 👑 ||| ProLine Premium activated 👑
+Faol: {date} gacha ({n} kun qoldi) ||| Активен до {date} (осталось {n} дн.) ||| Active until {date} ({n} days left)
+{price} coin · {days} kun ||| {price} coin · {days} дней ||| {price} coins · {days} days
+Muddatni uzaytirish ||| Продлить ||| Extend
+{price} coinga olish ||| Купить за {price} coin ||| Get for {price} coins
+{n} kun ||| {n} дней ||| {n} days
+Muddat hozirgi tugash sanasidan boshlab {n} kunga uzayadi. ||| Срок продлится на {n} дней от текущей даты окончания. ||| The term will be extended by {n} days from the current end date.
+Avatar ramkasi ||| Рамка аватара ||| Avatar frame
+Shaxsiy statistika ||| Личная статистика ||| Personal statistics
+Kelgan darslar ||| Посещённые уроки ||| Lessons attended
+Battle g‘alaba foizi ||| Процент побед в Battle ||| Battle win rate
+{w} g‘alaba · {g} o‘yin ||| {w} побед · {g} игр ||| {w} wins · {g} games
+30 kunda topilgan coin ||| Coin за 30 дней ||| Coins earned in 30 days
+Davomat (6 oy) ||| Посещаемость (6 мес.) ||| Attendance (6 months)
+Coinlar (30 kun) ||| Coin (30 дней) ||| Coins (30 days)
+Topildi ||| Заработано ||| Earned
+Sarflandi ||| Потрачено ||| Spent
+Darsga kelganda 2 coin ||| 2 coin за посещение урока ||| 2 coins per lesson attended
+Oddiy o‘quvchiga 1 coin, sizga — 2 coin ||| Обычному ученику 1 coin, вам — 2 coin ||| Regular students get 1 coin, you get 2
+Battle’da 1.5 barobar coin ||| В Battle в 1.5 раза больше coin ||| 1.5× coins in Battle
+G‘alaba va durang uchun ko‘proq coin ||| Больше coin за победу и ничью ||| More coins for wins and draws
+Premium belgisi va ramka ||| Значок Premium и рамка ||| Premium badge and frame
+Reyting va profilda toj va rangli ramka ||| Корона и цветная рамка в рейтинге и профиле ||| Crown and colored frame in the leaderboard and profile
+Buyurtmalar birinchi navbatda ||| Заказы в первую очередь ||| Priority orders
+Do‘kon buyurtmalaringiz admin ro‘yxatida tepada turadi ||| Ваши заказы в магазине стоят первыми у админа ||| Your shop orders appear at the top of the admin list
+Davomat foizi, battle natijalari va coin grafigi ||| Процент посещаемости, результаты Battle и график coin ||| Attendance rate, Battle results and coin chart
+Profilni bezash ||| Оформление профиля ||| Profile customization
+Avatar ramkasining rangini o‘zingiz tanlaysiz ||| Вы сами выбираете цвет рамки аватара ||| Choose your own avatar frame color
+Faol ||| Активен ||| Active
+Premium ||| Premium ||| Premium
+Oltin ||| Золото ||| Gold
+Binafsha ||| Фиолетовый ||| Violet
+Zumrad ||| Изумруд ||| Emerald
+Atirgul ||| Роза ||| Rose
+Osmon ||| Небо ||| Sky
+Bu imkoniyat faqat Premium uchun ||| Эта функция только для Premium ||| This feature is Premium only
+Premium faqat o‘quvchilar uchun ||| Premium только для учеников ||| Premium is for students only
+Statistika faqat Premium uchun ||| Статистика только для Premium ||| Statistics are Premium only
+
+## Oylik to'lov
+Har bir o‘quvchiga oylik to‘lov summasi va sanasini belgilang. Online to‘lovlar avtomatik tushadi, naqdini qo‘lda kiriting. ||| Укажите каждому ученику сумму и дату ежемесячной оплаты. Онлайн-платежи поступают автоматически, наличные вносите вручную. ||| Set each student's monthly payment amount and date. Online payments arrive automatically; enter cash manually.
+Muddati kelgan ({n}) ||| Срок наступил ({n}) ||| Due ({n})
+Do‘koni yopilganlar ||| Магазин закрыт ||| Shop blocked
+Sanasi belgilanmagan ||| Дата не указана ||| No date set
+To‘lov kunidan keyin {n} kun ichida to‘lanmasa, o‘quvchining do‘koni avtomatik yopiladi va to‘lovdan keyin ochiladi. ||| Если не оплатить в течение {n} дней после даты оплаты, магазин ученика закроется автоматически и откроется после оплаты. ||| If not paid within {n} days after the due date, the student's shop is blocked automatically and reopens after payment.
+har oy {day}-sana ||| каждый месяц {day}-го ||| every month on the {day}th
+Sozlash ||| Настроить ||| Settings
+To‘lov sanasi ||| Дата оплаты ||| Due date
+{name} uchun oylik to‘lov o‘chirilsinmi? Do‘kon bloklanmaydi. ||| Отключить ежемесячную оплату для {name}? Магазин не будет блокироваться. ||| Turn off the monthly payment for {name}? The shop won't be blocked.
+Oylik to‘lov ||| Ежемесячная оплата ||| Monthly payment
+Oylik summa (so‘m) ||| Сумма в месяц (сум) ||| Monthly amount (UZS)
+Navbatdagi to‘lov sanasi ||| Дата следующей оплаты ||| Next due date
+Keyin har oyning {day}-sanasida to‘lov kuni bo‘ladi. O‘sha kuni o‘quvchiga bitta eslatma boradi. ||| Далее оплата каждый месяц {day}-го числа. В этот день ученику придёт одно напоминание. ||| After that, payment is due on the {day}th of each month. The student gets one reminder that day.
+Qoldiq ||| Остаток ||| Remaining
+Belgilanmagan ||| Не указано ||| Not set
+To‘lov kuni ||| День оплаты ||| Due today
+Do‘kon yopiq ||| Магазин закрыт ||| Shop blocked
+Muddati kelgan ||| Срок наступил ||| Due
+Oylik to‘lovlar ||| Ежемесячные оплаты ||| Monthly payments
+Oylik to‘lov hali belgilanmagan. Admin belgilagach shu yerda ko‘rinadi. ||| Ежемесячная оплата ещё не назначена. Появится здесь после того, как админ её укажет. ||| Monthly payment hasn't been set yet. It will appear here once the admin sets it.
+Keyingi to‘lov ||| Следующая оплата ||| Next payment
+Do‘kon yopiq. To‘lovdan so‘ng darhol ochiladi. ||| Магазин закрыт. Откроется сразу после оплаты. ||| The shop is blocked. It reopens right after payment.
+{date} gacha to‘lang, aks holda do‘kon yopiladi ||| Оплатите до {date}, иначе магазин закроется ||| Pay by {date}, otherwise the shop will be blocked
+{n} kun qoldi · har oyning {day}-sanasi ||| Осталось {n} дн. · каждое {day}-е число ||| {n} days left · the {day}th of each month
+Oldindan to‘lash ||| Оплатить заранее ||| Pay in advance
+Do‘kon vaqtincha yopiq ||| Магазин временно закрыт ||| The shop is temporarily closed
+Oylik to‘lov muddatidan 2 kun o‘tdi. To‘lovni amalga oshirsangiz, do‘kon darhol ochiladi. ||| Прошло 2 дня после срока оплаты. После оплаты магазин сразу откроется. ||| 2 days have passed since the payment due date. Once you pay, the shop reopens immediately.
+Do‘kon yopildi: oylik to‘lov qilinmagan ||| Магазин закрыт: ежемесячная оплата не внесена ||| Shop blocked: monthly payment not made
+Bugun oylik to‘lov kuni ||| Сегодня день оплаты ||| Today is payment day
+Oylik to‘lov muddati keldi ||| Наступил срок оплаты ||| Monthly payment is due
+To‘lovdan so‘ng do‘kon darhol ochiladi ||| После оплаты магазин сразу откроется ||| The shop reopens right after payment
+Do‘kon yopiq: oylik to‘lovni amalga oshiring ||| Магазин закрыт: внесите ежемесячную оплату ||| Shop blocked: please make the monthly payment
+Avval oylik to‘lov summasi va sanasini belgilang ||| Сначала укажите сумму и дату ежемесячной оплаты ||| Set the monthly amount and date first
+Summani kiriting (kamida 1 000 so‘m) ||| Введите сумму (минимум 1 000 сум) ||| Enter the amount (at least 1,000 UZS)
+To‘lov sanasi noto‘g‘ri ||| Неверная дата оплаты ||| Invalid due date
+Oylik to‘lov hali belgilanmagan ||| Ежемесячная оплата ещё не назначена ||| Monthly payment hasn't been set yet
+
+## PWA
+Bildirishnomalar yoqildi ||| Уведомления включены ||| Notifications enabled
+Bildirishnomaga ruxsat berilmadi ||| Нет разрешения на уведомления ||| Notification permission denied
+Bildirishnomani yoqib bo‘lmadi ||| Не удалось включить уведомления ||| Could not enable notifications
+Yopish ||| Закрыть ||| Close
+ProLine ilovasi ||| Приложение ProLine ||| ProLine app
+iPhone: pastdagi “Ulashish” tugmasini bosing va “Bosh ekranga qo‘shish”ni tanlang ||| iPhone: нажмите «Поделиться» внизу и выберите «На экран “Домой”» ||| iPhone: tap “Share” at the bottom and choose “Add to Home Screen”
+Telefoningizga o‘rnating va to‘lov kuni eslatma oling ||| Установите на телефон и получайте напоминание в день оплаты ||| Install it on your phone and get a reminder on payment day
+O‘rnatish ||| Установить ||| Install
+Eslatmalarni yoqish ||| Включить напоминания ||| Enable reminders
+
+## Login va parol (admin)
+parol ||| пароль ||| password
+Bu akkaunt eski: parol saqlanmagan. ||| Это старый аккаунт: пароль не сохранён. ||| This is an old account: the password isn't stored.
+Login va parol “Arizalar” va “Foydalanuvchilar” bo‘limida ham ko‘rinib turadi. ||| Логин и пароль также видны в разделах «Заявки» и «Пользователи». ||| The login and password are also visible in the “Applications” and “Users” sections.
+{n} o‘quvchiga darsga kelgani uchun +{total} coin berildi ||| {n} ученикам начислено +{total} coin за посещение ||| +{total} coins given to {n} students for attending
