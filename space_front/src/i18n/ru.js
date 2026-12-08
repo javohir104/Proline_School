@@ -629,5 +629,6 @@ export default {
   "parol": "пароль",
   "Bu akkaunt eski: parol saqlanmagan.": "Это старый аккаунт: пароль не сохранён.",
   "Login va parol “Arizalar” va “Foydalanuvchilar” bo‘limida ham ko‘rinib turadi.": "Логин и пароль также видны в разделах «Заявки» и «Пользователи».",
-  "{n} o‘quvchiga darsga kelgani uchun +{total} coin berildi": "{n} ученикам начислено +{total} coin за посещение"
+  "{n} o‘quvchiga darsga kelgani uchun +{total} coin berildi": "{n} ученикам начислено +{total} coin за посещение",
+  "Login va parolni ko‘rish": "Посмотреть логин и пароль"
 }

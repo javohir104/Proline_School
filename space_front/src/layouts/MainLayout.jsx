@@ -48,7 +48,7 @@ export default function MainLayout() {
   const { billing } = useBilling({ enabled: isStudent })
 
   return (
-    <div className="min-h-screen bg-space-900 text-white flex">
+    <div className="min-h-screen text-white flex">
       {/* Mobile Drawer Overlay */}
       <AnimatePresence>
         {sidebarOpen && (
@@ -64,12 +64,12 @@ export default function MainLayout() {
 
       {/* Sidebar */}
       <aside
-        className={`fixed inset-y-0 left-0 z-50 w-64 bg-space-800 border-r border-space-700 transform transition-transform duration-300 ease-in-out flex flex-col
+        className={`fixed inset-y-0 left-0 z-50 w-64 bg-space-800/95 backdrop-blur-xl border-r border-space-700 transform transition-transform duration-300 ease-in-out flex flex-col
           ${sidebarOpen ? 'translate-x-0' : '-translate-x-full'} md:translate-x-0`}
       >
         <div className="flex items-center justify-between h-16 px-6 border-b border-space-700">
           <Link to="/user/dashboard" className="flex items-center gap-2">
-            <Logo className="w-9 h-9" withText />
+            <Logo className="w-9 h-9" withText glow />
           </Link>
           <button onClick={() => setSidebarOpen(false)} className="md:hidden p-2 hover:bg-space-700 rounded-lg text-white">
             <X size={24} />
@@ -77,7 +77,7 @@ export default function MainLayout() {
         </div>
 
         <nav className="p-4 space-y-1 flex-1 overflow-y-auto">
-          {NAV_ITEMS.map((item) => {
+          {NAV_ITEMS.map((item, i) => {
             const Icon = item.icon
             const isActive =
               location.pathname === item.path ||
@@ -90,16 +90,23 @@ export default function MainLayout() {
                 className="block"
               >
                 <motion.div
-                  whileHover={{ scale: 1.02 }}
-                  className={`flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-colors cursor-pointer ${
+                  initial={{ opacity: 0, x: -12 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ delay: 0.05 + i * 0.04 }}
+                  whileHover={{ x: 4 }}
+                  whileTap={{ scale: 0.97 }}
+                  className={`relative flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-colors cursor-pointer ${
                     isActive
-                      ? 'bg-mars-600/20 text-mars-400 border border-mars-600/50'
+                      ? 'bg-gradient-to-r from-mars-600/30 to-mars-600/5 text-white border border-mars-500/40 shadow-lg shadow-mars-900/30'
                       : item.premium
                         ? 'text-amber-300 hover:bg-amber-500/10'
                         : 'text-space-400 hover:text-white hover:bg-space-700/50'
                   }`}
                 >
-                  <Icon size={20} />
+                  {isActive && (
+                    <motion.span layoutId="main-active" className="absolute left-0 top-2 bottom-2 w-1 rounded-r-full bg-gradient-to-b from-mars-400 to-mars-700" />
+                  )}
+                  <Icon size={20} className={isActive ? 'text-mars-300' : ''} />
                   {t(item.name)}
                   {item.premium && isPremium(user) && <span className="ml-auto text-[10px] px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300">{t('Faol')}</span>}
                 </motion.div>
@@ -128,7 +135,8 @@ export default function MainLayout() {
 
       {/* Main Content */}
       <div className="flex-1 md:pl-64 flex flex-col min-w-0 min-h-screen">
-        <header className="sticky top-0 z-30 bg-space-900/80 backdrop-blur-md border-b border-space-700">
+        <header className="sticky top-0 z-30 bg-space-900/70 backdrop-blur-xl border-b border-space-700/70">
+          <div className="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-mars-500/60 to-transparent" />
           <div className="flex items-center justify-between px-6 py-4 md:px-8">
             <div className="flex items-center gap-3">
               <button
@@ -137,7 +145,14 @@ export default function MainLayout() {
               >
                 <Menu size={24} />
               </button>
-              <h1 className="text-lg font-semibold">{t(getPageTitle(location.pathname))}</h1>
+              <motion.h1
+                key={getPageTitle(location.pathname)}
+                initial={{ opacity: 0, y: 6 }}
+                animate={{ opacity: 1, y: 0 }}
+                className="text-lg font-semibold"
+              >
+                {t(getPageTitle(location.pathname))}
+              </motion.h1>
             </div>
             <div className="flex items-center gap-3">
               <LanguageSwitcher compact />
@@ -163,7 +178,14 @@ export default function MainLayout() {
           {isStudent && <LessonReminder role="student" loadGroups={studentService.getMyGroups} />}
           {isStudent && <PaymentBanner billing={billing} />}
           {isStudent && <PwaPrompt />}
-          <Outlet />
+          <motion.div
+            key={location.pathname}
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+          >
+            <Outlet />
+          </motion.div>
         </main>
       </div>
     </div>

@@ -681,3 +681,4 @@ parol ||| пароль ||| password
 Bu akkaunt eski: parol saqlanmagan. ||| Это старый аккаунт: пароль не сохранён. ||| This is an old account: the password isn't stored.
 Login va parol “Arizalar” va “Foydalanuvchilar” bo‘limida ham ko‘rinib turadi. ||| Логин и пароль также видны в разделах «Заявки» и «Пользователи». ||| The login and password are also visible in the “Applications” and “Users” sections.
 {n} o‘quvchiga darsga kelgani uchun +{total} coin berildi ||| {n} ученикам начислено +{total} coin за посещение ||| +{total} coins given to {n} students for attending
+Login va parolni ko‘rish ||| Посмотреть логин и пароль ||| View login and password

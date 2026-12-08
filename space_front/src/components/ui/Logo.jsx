@@ -16,10 +16,17 @@ export function LogoMark({ className = 'w-10 h-10' }) {
   )
 }
 
-export default function Logo({ className = 'w-10 h-10', withText = false, textClassName = '' }) {
+export default function Logo({ className = 'w-10 h-10', withText = false, glow = false, textClassName = '' }) {
   return (
     <div className="flex items-center gap-2.5">
-      <motion.div whileHover={{ rotate: -6, scale: 1.05 }} className={`shrink-0 rounded-full shadow-lg shadow-mars-700/40 ${className}`}>
+      <motion.div
+        initial={{ scale: 0.6, opacity: 0, rotate: -30 }}
+        animate={{ scale: 1, opacity: 1, rotate: 0 }}
+        transition={{ type: 'spring', stiffness: 260, damping: 18 }}
+        whileHover={{ rotate: -8, scale: 1.08 }}
+        whileTap={{ scale: 0.92 }}
+        className={`shrink-0 rounded-full shadow-lg shadow-mars-700/50 ${glow ? 'logo-glow' : ''} ${className}`}
+      >
         <LogoMark className="w-full h-full" />
       </motion.div>
       {withText && (

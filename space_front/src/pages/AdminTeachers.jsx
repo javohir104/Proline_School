@@ -6,6 +6,7 @@ import { adminService } from '../services'
 import { Avatar } from '../components/ui'
 import GrantHistory from './GrantHistory'
 import CredentialsCard from '../components/CredentialsCard'
+import UserCredentialsSheet from '../components/UserCredentialsSheet'
 import { ModalShell, formatPhone } from '../components/StudentFormModal'
 import { t, errorText } from '../i18n'
 import { DIRECTIONS, getDirection } from '../utils/directions'
@@ -14,6 +15,7 @@ export default function AdminTeachers() {
   const [teachers, setTeachers] = useState(null)
   const [adding, setAdding] = useState(false)
   const [editing, setEditing] = useState(null)
+  const [viewing, setViewing] = useState(null)
 
   const load = () =>
     adminService
@@ -63,6 +65,7 @@ export default function AdminTeachers() {
           {teachers.map((tc) => (
             <motion.div key={tc._id} whileHover={{ y: -3 }} className="glass-card p-5">
               <div className="flex items-start gap-3">
+                <button type="button" onClick={() => setViewing(tc)} className="flex items-start gap-3 flex-1 min-w-0 text-left active:opacity-70" title={t('Login va parolni ko‘rish')}>
                 <Avatar name={tc.name} size="w-12 h-12" />
                 <div className="flex-1 min-w-0">
                   <p className="font-semibold truncate">{tc.name}</p>
@@ -72,6 +75,7 @@ export default function AdminTeachers() {
                   })()}
                   <p className="text-xs text-space-400 truncate"><span className="font-mono">{tc.login || tc.email}</span>{tc.login ? <> · {t('parol')}: <span className="font-mono text-mars-300">{tc.plainPassword || '—'}</span></> : null}{tc.phone ? ` · ${tc.phone}` : ''}</p>
                 </div>
+                </button>
                 <button onClick={() => setEditing(tc)} className="p-2 rounded-lg text-space-500 hover:text-white hover:bg-space-700" title={t('Tahrirlash')}>
                   <Pencil size={16} />
                 </button>
@@ -95,6 +99,10 @@ export default function AdminTeachers() {
       )}
 
       <GrantHistory service={adminService} all />
+
+      <AnimatePresence>
+        {viewing && <UserCredentialsSheet user={viewing} onClose={() => setViewing(null)} />}
+      </AnimatePresence>
 
       <AnimatePresence>
         {adding && <TeacherModal onClose={() => setAdding(false)} onSaved={() => { setAdding(false); load() }} />}

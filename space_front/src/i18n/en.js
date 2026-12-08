@@ -629,5 +629,6 @@ export default {
   "parol": "password",
   "Bu akkaunt eski: parol saqlanmagan.": "This is an old account: the password isn't stored.",
   "Login va parol “Arizalar” va “Foydalanuvchilar” bo‘limida ham ko‘rinib turadi.": "The login and password are also visible in the “Applications” and “Users” sections.",
-  "{n} o‘quvchiga darsga kelgani uchun +{total} coin berildi": "+{total} coins given to {n} students for attending"
+  "{n} o‘quvchiga darsga kelgani uchun +{total} coin berildi": "+{total} coins given to {n} students for attending",
+  "Login va parolni ko‘rish": "View login and password"
 }

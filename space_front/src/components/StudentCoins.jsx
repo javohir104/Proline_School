@@ -6,6 +6,7 @@ import { Avatar } from './ui'
 import { DIRECTIONS, getDirection } from '../utils/directions'
 import { useAuth } from '../context/AuthContext'
 import { MONTHS } from '../utils/schedule'
+import UserCredentialsSheet from './UserCredentialsSheet'
 import { t, errorText } from '../i18n'
 
 const QUICK = [5, 10, 20, 50]
@@ -38,6 +39,7 @@ export default function StudentCoins({ api, canBlock = false, canManage = false 
   const [groupId, setGroupId] = useState('')
   const [loading, setLoading] = useState(true)
   const [target, setTarget] = useState(null) // { student, sign }
+  const [viewing, setViewing] = useState(null) // login/parolni ko'rish uchun tanlangan foydalanuvchi
 
   const load = useCallback(async () => {
     setLoading(true)
@@ -161,7 +163,15 @@ export default function StudentCoins({ api, canBlock = false, canManage = false 
               const isStudent = !s.role || s.role === 'user'
               const isMe = s._id === me?._id
               return (
-                <div key={s._id} className={`flex items-center gap-3 p-3 md:p-4 ${s.isBlocked ? 'opacity-50' : ''}`}>
+                <div key={s._id} className={`flex items-center gap-3 p-3 md:p-4 transition-colors hover:bg-white/[0.03] ${s.isBlocked ? 'opacity-50' : ''}`}>
+                  <div
+                    role={canManage ? 'button' : undefined}
+                    tabIndex={canManage ? 0 : undefined}
+                    onClick={canManage ? () => setViewing(s) : undefined}
+                    onKeyDown={canManage ? (e) => e.key === 'Enter' && setViewing(s) : undefined}
+                    className={`flex items-center gap-3 flex-1 min-w-0 ${canManage ? 'cursor-pointer active:opacity-70' : ''}`}
+                    title={canManage ? t('Login va parolni ko‘rish') : undefined}
+                  >
                   <Avatar name={s.name} src={s.avatar} user={s} size="w-10 h-10" online={false} />
                   <div className="flex-1 min-w-0">
                     <p className="font-medium truncate flex items-center gap-2">
@@ -181,6 +191,7 @@ export default function StudentCoins({ api, canBlock = false, canManage = false 
                       )}
                       {s.phone && <> · {s.phone}</>}
                     </p>
+                  </div>
                   </div>
                   {canManage && (
                     <select
@@ -228,6 +239,10 @@ export default function StudentCoins({ api, canBlock = false, canManage = false 
           </div>
         )}
       </div>
+
+      <AnimatePresence>
+        {viewing && <UserCredentialsSheet user={viewing} onClose={() => setViewing(null)} />}
+      </AnimatePresence>
 
       <AnimatePresence>
         {target && (

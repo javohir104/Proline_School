@@ -36,7 +36,7 @@ const PANEL = getPanelFromHost()
 
 function Spinner() {
   return (
-    <div className="min-h-screen bg-space-900 flex items-center justify-center text-white">
+    <div className="min-h-screen flex items-center justify-center text-white">
       <div className="w-8 h-8 border-2 border-mars-600 border-t-transparent rounded-full animate-spin" />
     </div>
   )

@@ -13,7 +13,31 @@
     @apply bg-space-900 text-white antialiased;
     font-family: 'Inter', sans-serif;
     overflow-x: hidden;
+    -webkit-tap-highlight-color: transparent;
   }
+
+  /* Logo rangidagi (#0442A7) yumshoq nurli fon — barcha sahifalarda */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: -20%;
+    z-index: -1;
+    pointer-events: none;
+    background:
+      radial-gradient(40% 35% at 15% 10%, rgba(4, 66, 167, 0.35), transparent 70%),
+      radial-gradient(35% 30% at 90% 20%, rgba(53, 116, 240, 0.18), transparent 70%),
+      radial-gradient(45% 40% at 70% 95%, rgba(4, 66, 167, 0.22), transparent 70%);
+    animation: aurora 22s ease-in-out infinite alternate;
+  }
+
+  ::selection {
+    background: rgba(53, 116, 240, 0.45);
+  }
+
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: #1f2c47; border-radius: 999px; border: 2px solid #070b14; }
+  ::-webkit-scrollbar-thumb:hover { background: #0b55d6; }
 
   * {
     scroll-behavior: smooth;
@@ -22,14 +46,61 @@
 
 @layer components {
   .glass-card {
-    @apply bg-space-800/50 backdrop-blur-md border border-space-700/50 rounded-2xl shadow-xl;
+    @apply bg-space-800/60 backdrop-blur-md border border-space-700/60 rounded-2xl shadow-xl shadow-black/20;
+    background-image: linear-gradient(180deg, rgba(53, 116, 240, 0.06), transparent 40%);
+    transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
   }
 
-  .mars-btn {
-    @apply inline-flex items-center justify-center px-6 py-3 rounded-xl font-semibold transition-all duration-300
-      bg-mars-600 text-white hover:bg-mars-500 hover:shadow-[0_0_20px_rgba(11,85,214,0.55)]
-      active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed;
+  .glass-card:hover {
+    border-color: rgba(53, 116, 240, 0.35);
+    box-shadow: 0 10px 40px -12px rgba(4, 66, 167, 0.45);
   }
+
+  /* Sahifa ichidagi kartalar ketma-ket paydo bo'ladi */
+  main .glass-card,
+  main .anim-in {
+    animation: fade-up 0.5s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  }
+  main .glass-card:nth-child(2) { animation-delay: 0.05s; }
+  main .glass-card:nth-child(3) { animation-delay: 0.1s; }
+  main .glass-card:nth-child(4) { animation-delay: 0.15s; }
+  main .glass-card:nth-child(5) { animation-delay: 0.2s; }
+  main .glass-card:nth-child(6) { animation-delay: 0.25s; }
+  main .glass-card:nth-child(n+7) { animation-delay: 0.3s; }
+
+  /* Ro'yxat qatorlari ham asta chiqadi */
+  main .divide-y > * {
+    animation: fade-in-left 0.4s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  }
+  main .divide-y > *:nth-child(2) { animation-delay: 0.03s; }
+  main .divide-y > *:nth-child(3) { animation-delay: 0.06s; }
+  main .divide-y > *:nth-child(4) { animation-delay: 0.09s; }
+  main .divide-y > *:nth-child(5) { animation-delay: 0.12s; }
+  main .divide-y > *:nth-child(6) { animation-delay: 0.15s; }
+  main .divide-y > *:nth-child(7) { animation-delay: 0.18s; }
+  main .divide-y > *:nth-child(n+8) { animation-delay: 0.2s; }
+
+  .mars-btn {
+    @apply relative overflow-hidden inline-flex items-center justify-center px-6 py-3 rounded-xl font-semibold transition-all duration-300
+      bg-gradient-to-r from-mars-700 via-mars-600 to-mars-500 text-white shadow-lg shadow-mars-700/30
+      hover:shadow-[0_8px_30px_rgba(11,85,214,0.55)] hover:-translate-y-0.5
+      active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:translate-y-0;
+  }
+
+  /* Tugma ustidan o'tadigan yaltiroq chiziq */
+  .mars-btn::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -60%;
+    width: 40%;
+    height: 100%;
+    background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.28), transparent);
+    transform: skewX(-20deg);
+    transition: left 0.7s ease;
+    pointer-events: none;
+  }
+  .mars-btn:hover::after { left: 130%; }
 
   .mars-btn-outline {
     @apply inline-flex items-center justify-center px-6 py-3 rounded-xl font-semibold transition-all duration-300
@@ -38,9 +109,9 @@
   }
 
   .input-field {
-    @apply w-full px-4 py-3 rounded-xl bg-space-700/50 border border-space-600 text-white
-      placeholder-space-500 focus:outline-none focus:border-mars-500 focus:ring-1 focus:ring-mars-500
-      transition-all duration-200;
+    @apply w-full px-4 py-3 rounded-xl bg-space-800/70 border border-space-600 text-white
+      placeholder-space-500 focus:outline-none focus:border-mars-500 focus:ring-4 focus:ring-mars-500/20
+      focus:bg-space-800 transition-all duration-200;
   }
 
   .skeleton {
@@ -49,6 +120,19 @@
 }
 
 @layer utilities {
+  .logo-glow {
+    position: relative;
+  }
+  .logo-glow::before {
+    content: '';
+    position: absolute;
+    inset: -4px;
+    border-radius: 9999px;
+    border: 2px solid rgba(53, 116, 240, 0.55);
+    animation: ring-pulse 2.8s ease-out infinite;
+    pointer-events: none;
+  }
+
   .text-mars-gradient {
     background: linear-gradient(to right, #3574f0, #6096fa, #93b9fd);
     -webkit-background-clip: text;
@@ -57,5 +141,34 @@
 
   .bg-mars-gradient {
     background: linear-gradient(135deg, #070b14 0%, #0d1422 50%, #162035 100%);
+  }
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes fade-in-left {
+  from { opacity: 0; transform: translateX(-10px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes aurora {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(3%, 2%, 0) scale(1.05); }
+  100% { transform: translate3d(-3%, -1%, 0) scale(1); }
+}
+
+@keyframes ring-pulse {
+  0% { transform: scale(0.9); opacity: 0.9; }
+  100% { transform: scale(1.35); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }
