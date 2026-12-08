@@ -88,7 +88,7 @@ export default function AuthLayout({ children }) {
           <LanguageSwitcher />
         </div>
         <div className="flex-1 flex items-center justify-center px-5 pb-12">
-          <div className="w-full max-w-md relative">{children || <Outlet />}</div>
+          <div className="w-full max-w-md relative auth-anim">{children || <Outlet />}</div>
         </div>
       </div>
     </div>

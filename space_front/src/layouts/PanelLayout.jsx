@@ -159,6 +159,7 @@ export default function PanelLayout({ nav, title, subtitle, accent = 'from-mars-
         <main className="p-4 md:p-8 flex-1">
           <motion.div
             key={location.pathname}
+            className="page-anim"
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}

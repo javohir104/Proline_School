@@ -56,29 +56,6 @@
     box-shadow: 0 10px 40px -12px rgba(4, 66, 167, 0.45);
   }
 
-  /* Sahifa ichidagi kartalar ketma-ket paydo bo'ladi */
-  main .glass-card,
-  main .anim-in {
-    animation: fade-up 0.5s cubic-bezier(0.22, 1, 0.36, 1) backwards;
-  }
-  main .glass-card:nth-child(2) { animation-delay: 0.05s; }
-  main .glass-card:nth-child(3) { animation-delay: 0.1s; }
-  main .glass-card:nth-child(4) { animation-delay: 0.15s; }
-  main .glass-card:nth-child(5) { animation-delay: 0.2s; }
-  main .glass-card:nth-child(6) { animation-delay: 0.25s; }
-  main .glass-card:nth-child(n+7) { animation-delay: 0.3s; }
-
-  /* Ro'yxat qatorlari ham asta chiqadi */
-  main .divide-y > * {
-    animation: fade-in-left 0.4s cubic-bezier(0.22, 1, 0.36, 1) backwards;
-  }
-  main .divide-y > *:nth-child(2) { animation-delay: 0.03s; }
-  main .divide-y > *:nth-child(3) { animation-delay: 0.06s; }
-  main .divide-y > *:nth-child(4) { animation-delay: 0.09s; }
-  main .divide-y > *:nth-child(5) { animation-delay: 0.12s; }
-  main .divide-y > *:nth-child(6) { animation-delay: 0.15s; }
-  main .divide-y > *:nth-child(7) { animation-delay: 0.18s; }
-  main .divide-y > *:nth-child(n+8) { animation-delay: 0.2s; }
 
   .mars-btn {
     @apply relative overflow-hidden inline-flex items-center justify-center px-6 py-3 rounded-xl font-semibold transition-all duration-300
@@ -163,6 +140,107 @@
 @keyframes ring-pulse {
   0% { transform: scale(0.9); opacity: 0.9; }
   100% { transform: scale(1.35); opacity: 0; }
+}
+
+
+/* ===================== HAMMA JOYDA ANIMATSIYA ===================== */
+/* Login / Ro'yxatdan o'tish formasi: sarlavha, inputlar, tugmalar ketma-ket */
+.auth-anim form > *, .auth-anim h2, .auth-anim h2 + p {
+  animation: fade-up 0.55s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+.auth-anim h2 + p { animation-delay: 0.05s; }
+.auth-anim form > *:nth-child(1) { animation-delay: 0.1s; }
+.auth-anim form > *:nth-child(2) { animation-delay: 0.17s; }
+.auth-anim form > *:nth-child(3) { animation-delay: 0.24s; }
+.auth-anim form > *:nth-child(4) { animation-delay: 0.31s; }
+.auth-anim form > *:nth-child(n+5) { animation-delay: 0.38s; }
+
+/* .page-anim — har bir sahifaning o'rami (layoutlarda). Ichidagi hamma bloklar ketma-ket chiqadi. */
+@layer components {
+  .page-anim > * > *,
+  main .glass-card,
+  main .grid > *,
+  main [class*="space-y-"] > *,
+  main .divide-y > *,
+  main ul > li,
+  main ol > li,
+  main tbody > tr,
+  main section,
+  main img {
+    animation: fade-up 0.5s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  }
+
+  /* Stagger: ketma-ket kechikish */
+  .page-anim > * > *:nth-child(2), main .grid > *:nth-child(2), main [class*="space-y-"] > *:nth-child(2), main .divide-y > *:nth-child(2), main li:nth-child(2), main tbody > tr:nth-child(2) { animation-delay: 0.05s; }
+  .page-anim > * > *:nth-child(3), main .grid > *:nth-child(3), main [class*="space-y-"] > *:nth-child(3), main .divide-y > *:nth-child(3), main li:nth-child(3), main tbody > tr:nth-child(3) { animation-delay: 0.1s; }
+  .page-anim > * > *:nth-child(4), main .grid > *:nth-child(4), main [class*="space-y-"] > *:nth-child(4), main .divide-y > *:nth-child(4), main li:nth-child(4), main tbody > tr:nth-child(4) { animation-delay: 0.15s; }
+  .page-anim > * > *:nth-child(5), main .grid > *:nth-child(5), main [class*="space-y-"] > *:nth-child(5), main .divide-y > *:nth-child(5), main li:nth-child(5), main tbody > tr:nth-child(5) { animation-delay: 0.2s; }
+  .page-anim > * > *:nth-child(6), main .grid > *:nth-child(6), main [class*="space-y-"] > *:nth-child(6), main .divide-y > *:nth-child(6), main li:nth-child(6), main tbody > tr:nth-child(6) { animation-delay: 0.25s; }
+  .page-anim > * > *:nth-child(7), main .grid > *:nth-child(7), main [class*="space-y-"] > *:nth-child(7), main .divide-y > *:nth-child(7), main li:nth-child(7), main tbody > tr:nth-child(7) { animation-delay: 0.3s; }
+  .page-anim > * > *:nth-child(n+8), main .grid > *:nth-child(n+8), main [class*="space-y-"] > *:nth-child(n+8), main .divide-y > *:nth-child(n+8), main li:nth-child(n+8), main tbody > tr:nth-child(n+8) { animation-delay: 0.35s; }
+
+  /* O'z animatsiyasi bor elementlarni (spinner, pulse, skeleton) buzmaymiz */
+  main [class*="animate-"] {
+    animation-delay: 0s;
+  }
+  main .animate-spin { animation: spin 1s linear infinite !important; }
+  main .animate-pulse, main .skeleton { animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite !important; }
+  main .animate-bounce { animation: bounce 1s infinite !important; }
+  main .animate-ping { animation: ping 1s cubic-bezier(0, 0, 0.2, 1) infinite !important; }
+
+  /* Rasmlar yumshoq ochiladi va hoverda kattalashadi */
+  main img {
+    animation-name: img-in;
+    transition: transform 0.4s ease;
+  }
+
+  /* Jadval qatorlari hoverda yorishadi */
+  main tbody > tr { transition: background-color 0.2s ease; }
+  main tbody > tr:hover { background-color: rgba(53, 116, 240, 0.06); }
+
+  /* Barcha tugmalar va havolalar: bosilganda "press" effekti */
+  button, a, [role='button'], select, label[for] {
+    transition-property: color, background-color, border-color, box-shadow, transform, opacity;
+    transition-duration: 0.2s;
+    transition-timing-function: ease;
+  }
+  button:not(:disabled):active, a:active, [role='button']:active {
+    transform: scale(0.96);
+  }
+
+  /* Inputlar fokusda yengil ko'tariladi */
+  input, textarea, select {
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+  }
+
+  /* Modal oynalar: ichki panel "pop" bo'lib chiqadi */
+  .fixed.inset-0 > * {
+    animation: pop-in 0.35s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  }
+
+  /* Toast xabarlar */
+  [role='status'] {
+    animation: pop-in 0.3s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  }
+
+  /* Belgilar (badge) va ikon qutichalari hoverda jonlanadi */
+  main .rounded-full:not(img):not([class*="animate-"]) {
+    transition: transform 0.25s ease;
+  }
+  main .group:hover svg {
+    transform: scale(1.1);
+  }
+  main svg { transition: transform 0.25s ease; }
+}
+
+@keyframes img-in {
+  from { opacity: 0; transform: scale(0.96); filter: blur(6px); }
+  to { opacity: 1; transform: none; filter: none; }
+}
+
+@keyframes pop-in {
+  from { opacity: 0; transform: translateY(16px) scale(0.96); }
+  to { opacity: 1; transform: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
