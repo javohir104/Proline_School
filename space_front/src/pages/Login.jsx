@@ -17,8 +17,7 @@ export default function Login() {
   const navigate = useNavigate()
   const { login } = useAuth()
 
-  // Login: 8 ta raqam (o'quvchi/ustoz) yoki email (admin)
-  const isEmail = form.login.includes('@') || /[a-z]/i.test(form.login)
+  // Login va parolga klaviaturadagi istalgan belgi yoziladi (harf, raqam, belgilar).
 
   const handleSubmit = async (e) => {
     e.preventDefault()
@@ -47,12 +46,16 @@ export default function Login() {
             <User size={18} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-space-400" />
             <input
               value={form.login}
-              onChange={(e) => setForm({ ...form, login: e.target.value.trim() })}
-              className="input-field pl-11 tracking-[0.2em] font-semibold"
-              placeholder="12345678"
-              inputMode={isEmail ? 'email' : 'numeric'}
-              autoComplete="username"
-              maxLength={isEmail ? 100 : 8}
+              onChange={(e) => setForm({ ...form, login: e.target.value })}
+              className="input-field pl-11 tracking-[0.2em] font-semibold placeholder:tracking-normal placeholder:font-normal"
+              placeholder={t('Loginni kiriting')}
+              inputMode="text"
+              name="login-field"
+              autoComplete="off"
+              autoCapitalize="none"
+              autoCorrect="off"
+              spellCheck={false}
+              maxLength={100}
               required
             />
           </div>
@@ -66,10 +69,14 @@ export default function Login() {
               type={showPassword ? 'text' : 'password'}
               value={form.password}
               onChange={(e) => setForm({ ...form, password: e.target.value })}
-              className="input-field pl-11 pr-11 tracking-[0.3em] font-semibold"
-              placeholder="•••••"
-              inputMode={isEmail ? 'text' : 'numeric'}
-              autoComplete="current-password"
+              className="input-field pl-11 pr-11 tracking-[0.3em] font-semibold placeholder:tracking-normal placeholder:font-normal"
+              placeholder={t('Parolni kiriting')}
+              inputMode="text"
+              name="password-field"
+              autoComplete="new-password"
+              autoCapitalize="none"
+              autoCorrect="off"
+              spellCheck={false}
               required
             />
             <button type="button" onClick={() => setShowPassword(!showPassword)} className="absolute right-3 top-1/2 -translate-y-1/2 p-1 text-space-400 hover:text-white" title={t(showPassword ? 'Yashirish' : 'Ko‘rsatish')}>
