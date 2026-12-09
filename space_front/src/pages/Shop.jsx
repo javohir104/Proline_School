@@ -8,6 +8,7 @@ import { toast } from 'react-hot-toast'
 import { shopService } from '../services'
 import { useAuth } from '../context/AuthContext'
 import { t, errorText, getLocale } from '../i18n'
+import { confirmDialog } from '../components/ConfirmDialog'
 
 const STATUS = {
   pending: { text: 'Admin ko‘rib chiqmoqda', icon: Clock, cls: 'text-amber-300 bg-amber-500/15 border-amber-500/40' },
@@ -42,17 +43,23 @@ export default function Shop() {
       toast.error(t('Coin yetarli emas. Battle o‘ynab coin yig‘ing!'))
       return
     }
+    const product = selected
+    let res = null
     setBuying(true)
-    try {
-      const res = await shopService.buy(selected._id)
-      toast.success(res.data.message || t('So‘rov adminga yuborildi'))
-      setSelected(null)
-      await Promise.all([refreshUser(), load()])
-    } catch (err) {
-      toast.error(errorText(err, 'Sotib olishda xatolik'))
-    } finally {
-      setBuying(false)
-    }
+    const ok = await confirmDialog({
+      title: 'Rostdan ham sotib olmoqchimisiz?',
+      message: t('{name} — {price} coin. Tasdiqlash uchun profil parolingizni kiriting.', { name: product.name, price: product.price }),
+      password: true,
+      confirmText: 'Sotib olish',
+      onConfirm: async (password) => {
+        res = await shopService.buy(product._id, password)
+      },
+    })
+    setBuying(false)
+    if (!ok) return
+    toast.success(res?.data?.message || t('So‘rov adminga yuborildi'))
+    setSelected(null)
+    await Promise.all([refreshUser(), load()]).catch(() => {})
   }
 
   return (

@@ -8,6 +8,7 @@ import { useAuth } from '../context/AuthContext'
 import { MONTHS } from '../utils/schedule'
 import UserCredentialsSheet from './UserCredentialsSheet'
 import { t, errorText } from '../i18n'
+import { confirmDialog } from './ConfirmDialog'
 
 const QUICK = [5, 10, 20, 50]
 
@@ -70,7 +71,7 @@ export default function StudentCoins({ api, canBlock = false, canManage = false 
   const changeRole = async (s, role) => {
     if (role === s.role) return
     const text = t('{name} → {role} qilinsinmi?', { name: s.name, role: t(ROLES[role].label) }) + (role === 'admin' ? '\n' + t('Admin hamma narsani boshqara oladi!') : '')
-    if (!window.confirm(text)) return
+    if (!(await confirmDialog({ title: 'Rostdan ham davom etmoqchimisiz?', message: text, danger: true }))) return
     try {
       await api.changeRole(s._id, role)
       toast.success(t('{name} endi: {role}', { name: s.name, role: t(ROLES[role].label) }))

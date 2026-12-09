@@ -8,6 +8,7 @@ import { useAuth } from '../context/AuthContext'
 import { getDirection } from '../utils/directions'
 import { Avatar } from '../components/ui'
 import { t, errorText } from '../i18n'
+import { confirmDialog } from '../components/ConfirmDialog'
 
 const POLL_MS = 1500
 const FEEDBACK_MS = 900
@@ -106,6 +107,7 @@ export default function BattleRoom() {
   }, [battle?.status, refreshUser])
 
   const cancel = async () => {
+    if (!(await confirmDialog({ title: 'Rostdan ham bekor qilmoqchimisiz?', message: t('Raqib qidiruvi to‘xtatiladi.'), confirmText: 'Bekor qilish', cancelText: 'Qolish', danger: true }))) return
     try {
       await battleService.cancel(id)
     } catch {
@@ -115,6 +117,7 @@ export default function BattleRoom() {
   }
 
   const playBot = async () => {
+    if (!(await confirmDialog({ title: 'Rostdan ham boshlamoqchimisiz?', message: t('Raqib qidiruvi to‘xtab, bot bilan o‘yin boshlanadi.'), confirmText: 'Boshlash' }))) return
     try {
       const res = await battleService.bot(battle.direction)
       navigate(`/user/battle/${res.data.battleId}`, { replace: true })
@@ -124,6 +127,7 @@ export default function BattleRoom() {
   }
 
   const playAgain = async () => {
+    if (!(await confirmDialog({ title: 'Rostdan ham boshlamoqchimisiz?', message: t('Yangi battle boshlanadi.'), confirmText: 'Boshlash' }))) return
     try {
       const res = battle.isBot ? await battleService.bot(battle.direction) : await battleService.find(battle.direction)
       refreshedRef.current = false

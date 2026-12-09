@@ -7,6 +7,7 @@ import { Avatar } from '../components/ui'
 import StudentFormModal from '../components/StudentFormModal'
 import { getDirection } from '../utils/directions'
 import { t, errorText, getLocale } from '../i18n'
+import { confirmDialog } from '../components/ConfirmDialog'
 
 const TABS = [
   { id: 'pending', label: 'Yangi' },
@@ -40,7 +41,7 @@ export default function AdminApplications() {
   }
 
   const reject = async (a) => {
-    if (!window.confirm(t('{name} arizasi rad etilsinmi?', { name: a.name }))) return
+    if (!(await confirmDialog({ title: 'Rostdan ham davom etmoqchimisiz?', message: t('{name} arizasi rad etilsinmi?', { name: a.name }), danger: true }))) return
     try {
       await adminService.rejectApplication(a._id)
       toast.success(t('Rad etildi'))

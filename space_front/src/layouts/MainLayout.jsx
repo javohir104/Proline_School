@@ -27,6 +27,7 @@ import { studentService } from '../services'
 import { getDirection } from '../utils/directions'
 import { t } from '../i18n'
 import LanguageSwitcher from '../components/LanguageSwitcher'
+import { confirmDialog } from '../components/ConfirmDialog'
 
 const NAV_ITEMS = [
   { name: 'Bosh sahifa', path: '/user/dashboard', icon: Home },
@@ -44,6 +45,9 @@ export default function MainLayout() {
   const [sidebarOpen, setSidebarOpen] = useState(false)
   const location = useLocation()
   const { user, logout } = useAuth()
+  const askLogout = async () => {
+    if (await confirmDialog({ title: 'Rostdan ham chiqmoqchimisiz?', message: t('Qayta kirish uchun login va parol kerak bo‘ladi.'), confirmText: 'Chiqish', danger: true })) logout()
+  }
   const isStudent = user?.role === 'user'
   const { billing } = useBilling({ enabled: isStudent })
 
@@ -124,7 +128,7 @@ export default function MainLayout() {
             </div>
           </div>
           <button
-            onClick={logout}
+            onClick={askLogout}
             className="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-mars-400 hover:bg-space-700/50 transition-colors"
           >
             <LogOut size={20} />

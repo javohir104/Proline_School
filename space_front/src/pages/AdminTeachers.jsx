@@ -10,6 +10,7 @@ import UserCredentialsSheet from '../components/UserCredentialsSheet'
 import { ModalShell, formatPhone } from '../components/StudentFormModal'
 import { t, errorText } from '../i18n'
 import { DIRECTIONS, getDirection } from '../utils/directions'
+import { confirmDialog } from '../components/ConfirmDialog'
 
 export default function AdminTeachers() {
   const [teachers, setTeachers] = useState(null)
@@ -28,7 +29,7 @@ export default function AdminTeachers() {
   }, [])
 
   const remove = async (tc) => {
-    if (!window.confirm(t('{name} ustozlikdan olinsinmi? U panelga kira olmaydi.', { name: tc.name }))) return
+    if (!(await confirmDialog({ title: 'Rostdan ham davom etmoqchimisiz?', message: t('{name} ustozlikdan olinsinmi? U panelga kira olmaydi.', { name: tc.name }), danger: true }))) return
     try {
       await adminService.removeTeacher(tc._id)
       toast.success(t('Ustoz o‘chirildi'))
@@ -191,7 +192,7 @@ function EditTeacherModal({ teacher, onClose, onSaved }) {
     e.preventDefault()
     const digits = form.phone.replace(/\D/g, '')
     if (digits.length !== 12 && digits !== '998') return toast.error(t('Telefon raqamni to‘liq kiriting'))
-    if (form.direction !== teacher.direction && !window.confirm(t('Fan o‘zgarsa, ustoz boshqa fandagi guruhlardan olib tashlanadi. Davom etilsinmi?'))) return
+    if (form.direction !== teacher.direction && !(await confirmDialog({ title: 'Rostdan ham davom etmoqchimisiz?', message: t('Fan o‘zgarsa, ustoz boshqa fandagi guruhlardan olib tashlanadi. Davom etilsinmi?'), danger: true }))) return
     setSaving(true)
     try {
       await adminService.updateTeacher(teacher._id, { name: form.name.trim(), phone: digits.length === 12 ? `+${digits}` : '', direction: form.direction })

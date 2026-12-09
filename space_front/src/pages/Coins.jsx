@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
-import { Coins as CoinsIcon, ArrowLeft, History, PlusCircle } from 'lucide-react'
+import { Coins as CoinsIcon, ArrowLeft, History, PlusCircle, Crown, Package } from 'lucide-react'
 import { coinService } from '../services'
 import { toast } from 'react-hot-toast'
 import { MarsCard, Badge, formatDate } from '../components/ui'
@@ -86,20 +86,18 @@ export default function Coins() {
             </div>
           ) : transactions.length > 0 ? (
             transactions.map((tt, idx) => (
-              <div key={tt.id || idx} className="flex items-center justify-between p-3 rounded-xl bg-space-800/50 border border-space-700/50">
-                <div className="flex items-center gap-3">
-                  <div className={`w-8 h-8 rounded-full flex items-center justify-center text-xs ${tt.type === 'earn' ? 'bg-green-500/20 text-green-400' : 'bg-mars-600/20 text-mars-400'}`}>
-                    {tt.type === 'earn' ? <CoinsIcon size={14} /> : <ArrowLeft size={14} />}
-                  </div>
-                  <div>
-                    <p className="text-sm text-white">{tt.description || t('Tranzaksiya')}</p>
+              <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: Math.min(idx, 10) * 0.03 }} key={tt._id || tt.id || idx} className="flex items-center justify-between gap-3 p-3 rounded-xl bg-space-800/50 border border-space-700/50">
+                <div className="flex items-center gap-3 min-w-0">
+                  <TxIcon tx={tt} />
+                  <div className="min-w-0">
+                    <p className="text-sm text-white truncate">{tt.item?.kind === 'premium' ? 'ProLine Premium 👑' : tt.description || t('Tranzaksiya')}</p>
                     <p className="text-xs text-space-500">{formatDate(tt.createdAt || new Date().toISOString())}</p>
                   </div>
                 </div>
                 <span className={`font-medium ${tt.type === 'earn' ? 'text-green-400' : 'text-mars-400'}`}>
                   {tt.type === 'earn' ? '+' : '-'}{tt.amount || 0} coin
                 </span>
-              </div>
+              </motion.div>
             ))
           ) : (
             <div className="text-center py-8 text-space-500 text-sm">
@@ -109,5 +107,28 @@ export default function Coins() {
         </div>
       </MarsCard>
     </motion.div>
+  )
+}
+
+// Do'kon xaridi — mahsulot rasmi, Premium — toj, qolganlari — oddiy belgi
+function TxIcon({ tx }) {
+  if (tx.item?.kind === 'shop') {
+    return (
+      <div className="w-12 h-12 rounded-xl overflow-hidden bg-space-700 border border-space-600 shrink-0 flex items-center justify-center">
+        {tx.item.image ? <img src={tx.item.image} alt={tx.item.name} className="w-full h-full object-cover" loading="lazy" /> : <Package size={20} className="text-space-400" />}
+      </div>
+    )
+  }
+  if (tx.item?.kind === 'premium') {
+    return (
+      <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-amber-400 via-amber-500 to-orange-700 text-white shrink-0 flex items-center justify-center shadow-lg shadow-amber-900/30">
+        <Crown size={22} fill="currentColor" />
+      </div>
+    )
+  }
+  return (
+    <div className={`w-8 h-8 rounded-full flex items-center justify-center text-xs shrink-0 ${tx.type === 'earn' ? 'bg-green-500/20 text-green-400' : 'bg-mars-600/20 text-mars-400'}`}>
+      {tx.type === 'earn' ? <CoinsIcon size={14} /> : <ArrowLeft size={14} />}
+    </div>
   )
 }

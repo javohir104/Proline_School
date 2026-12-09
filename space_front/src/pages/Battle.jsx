@@ -8,6 +8,7 @@ import { useAuth } from '../context/AuthContext'
 import { DIRECTIONS, getDirection } from '../utils/directions'
 import { MarsCard, StatCard } from '../components/ui'
 import { t, errorText, getLocale } from '../i18n'
+import { confirmDialog } from '../components/ConfirmDialog'
 
 const RESULT_LABEL = {
   win: { text: "G'alaba", cls: 'text-emerald-400 bg-emerald-500/15 border-emerald-500/40' },
@@ -40,6 +41,14 @@ export default function Battle() {
   }, [])
 
   const startBattle = async (mode = 'player') => {
+    const ok = await confirmDialog({
+      title: 'Rostdan ham boshlamoqchimisiz?',
+      message: mode === 'bot'
+        ? t('{subject} fanidan bot bilan mashq boshlanadi.', { subject: t(getDirection(direction).label) })
+        : t('{subject} fanidan raqib qidiriladi. 5 savol, har biriga 20 soniya.', { subject: t(getDirection(direction).label) }),
+      confirmText: 'Boshlash',
+    })
+    if (!ok) return
     setSearching(mode)
     try {
       const res = mode === 'bot' ? await battleService.bot(direction) : await battleService.find(direction)

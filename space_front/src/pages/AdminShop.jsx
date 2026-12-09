@@ -5,6 +5,7 @@ import { toast } from 'react-hot-toast'
 import { adminService } from '../services'
 import { compressImage } from '../utils/image'
 import { t, errorText } from '../i18n'
+import { confirmDialog } from '../components/ConfirmDialog'
 
 const EMPTY = { name: '', description: '', price: 50, stock: 1, image: '', category: '', isActive: true }
 
@@ -41,7 +42,7 @@ export default function AdminShop() {
   }
 
   const remove = async (p) => {
-    if (!window.confirm(t('"{name}" o‘chirilsinmi?', { name: p.name }))) return
+    if (!(await confirmDialog({ title: 'Rostdan ham davom etmoqchimisiz?', message: t('"{name}" o‘chirilsinmi?', { name: p.name }), danger: true }))) return
     try {
       await adminService.deleteProduct(p._id)
       setProducts((list) => list.filter((x) => x._id !== p._id))

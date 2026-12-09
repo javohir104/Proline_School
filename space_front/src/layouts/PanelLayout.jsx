@@ -7,6 +7,7 @@ import { Avatar } from '../components/ui'
 import { useAuth } from '../context/AuthContext'
 import LanguageSwitcher from '../components/LanguageSwitcher'
 import { t } from '../i18n'
+import { confirmDialog } from '../components/ConfirmDialog'
 
 // Admin va ustoz panellari uchun umumiy ko'rinish.
 // nav: [{ name, path, icon, badge? }], accent: tailwind gradient klasslari
@@ -14,6 +15,9 @@ export default function PanelLayout({ nav, title, subtitle, accent = 'from-mars-
   const [open, setOpen] = useState(false)
   const location = useLocation()
   const { user, logout } = useAuth()
+  const askLogout = async () => {
+    if (await confirmDialog({ title: 'Rostdan ham chiqmoqchimisiz?', message: t('Qayta kirish uchun login va parol kerak bo‘ladi.'), confirmText: 'Chiqish', danger: true })) logout()
+  }
   const current = nav.find((n) => location.pathname.startsWith(n.path))
 
   const sidebar = (
@@ -93,7 +97,7 @@ export default function PanelLayout({ nav, title, subtitle, accent = 'from-mars-
             <p className="text-sm font-semibold truncate">{user?.name}</p>
             <p className="text-xs text-space-400 truncate">{user?.email}</p>
           </div>
-          <button onClick={logout} className="p-2 rounded-lg text-space-400 hover:text-red-400 hover:bg-red-500/10" title={t('Chiqish')}>
+          <button onClick={askLogout} className="p-2 rounded-lg text-space-400 hover:text-red-400 hover:bg-red-500/10" title={t('Chiqish')}>
             <LogOut size={18} />
           </button>
         </div>

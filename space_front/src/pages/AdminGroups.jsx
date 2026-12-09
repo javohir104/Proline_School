@@ -10,6 +10,7 @@ import { Avatar } from '../components/ui'
 import { DIRECTIONS, getDirection } from '../utils/directions'
 import { WEEK_DAYS, DAY_PRESETS, daysLabel, timeLabel, formatSum } from '../utils/schedule'
 import { t, errorText } from '../i18n'
+import { confirmDialog } from '../components/ConfirmDialog'
 
 export default function AdminGroups() {
   const [groups, setGroups] = useState(null)
@@ -31,7 +32,7 @@ export default function AdminGroups() {
   }, [load])
 
   const remove = async (g) => {
-    if (!window.confirm(t('"{name}" guruhi o‘chirilsinmi? Davomat tarixi ham o‘chadi.', { name: g.name }))) return
+    if (!(await confirmDialog({ title: 'Rostdan ham davom etmoqchimisiz?', message: t('"{name}" guruhi o‘chirilsinmi? Davomat tarixi ham o‘chadi.', { name: g.name }), danger: true }))) return
     try {
       await adminService.deleteGroup(g._id)
       toast.success(t('Guruh o‘chirildi'))
@@ -319,7 +320,7 @@ function MembersModal({ group, onClose }) {
   }
 
   const remove = async (s) => {
-    if (!window.confirm(t('{name} guruhdan chiqarilsinmi?', { name: s.name }))) return
+    if (!(await confirmDialog({ title: 'Rostdan ham davom etmoqchimisiz?', message: t('{name} guruhdan chiqarilsinmi?', { name: s.name }), danger: true }))) return
     try {
       await adminService.removeGroupStudent(group._id, s._id)
       setCurrent((list) => list.filter((x) => x._id !== s._id))

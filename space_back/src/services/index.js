@@ -33,6 +33,30 @@ const authService = {
   },
 };
 
+// Coin tarixida do'kon xaridlari rasm bilan, Premium esa belgisi bilan chiqishi uchun
+const attachTransactionItems = async (transactions) => {
+  const purchaseIds = transactions
+    .filter((tx) => tx.referenceModel === 'Purchase' && tx.reference)
+    .map((tx) => tx.reference);
+  const purchases = purchaseIds.length
+    ? await Purchase.find({ _id: { $in: purchaseIds } }).select('product productName status').populate('product', 'name image').lean()
+    : [];
+  const byId = new Map(purchases.map((p) => [String(p._id), p]));
+  transactions.forEach((tx) => {
+    const purchase = tx.reference && byId.get(String(tx.reference));
+    if (purchase) {
+      tx.item = {
+        kind: 'shop',
+        name: purchase.product?.name || purchase.productName,
+        image: purchase.product?.image || '',
+        status: purchase.status,
+      };
+    } else if (tx.type === 'spend' && /^ProLine Premium/.test(tx.description)) {
+      tx.item = { kind: 'premium', name: 'ProLine Premium' };
+    }
+  });
+};
+
 const userService = {
   async getProfile(userId) {
     const user = await User.findById(userId).select('-password -refreshToken');
@@ -298,8 +322,10 @@ const coinService = {
     const transactions = await CoinTransaction.find({ user: userId })
       .sort({ createdAt: -1 })
       .skip(skip)
-      .limit(Number(limit));
+      .limit(Number(limit))
+      .lean();
     const total = await CoinTransaction.countDocuments({ user: userId });
+    await attachTransactionItems(transactions);
     return { transactions, total, page: Number(page), pages: Math.ceil(total / limit) };
   },
   async addCoins(userId, amount, description) {

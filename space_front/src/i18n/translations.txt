@@ -682,3 +682,27 @@ Bu akkaunt eski: parol saqlanmagan. ||| Это старый аккаунт: па
 Login va parol “Arizalar” va “Foydalanuvchilar” bo‘limida ham ko‘rinib turadi. ||| Логин и пароль также видны в разделах «Заявки» и «Пользователи». ||| The login and password are also visible in the “Applications” and “Users” sections.
 {n} o‘quvchiga darsga kelgani uchun +{total} coin berildi ||| {n} ученикам начислено +{total} coin за посещение ||| +{total} coins given to {n} students for attending
 Login va parolni ko‘rish ||| Посмотреть логин и пароль ||| View login and password
+
+## Tasdiqlash oynalari
+Rostdan ham davom etmoqchimisiz? ||| Вы действительно хотите продолжить? ||| Are you sure you want to continue?
+Rostdan ham sotib olmoqchimisiz? ||| Вы действительно хотите купить? ||| Are you sure you want to buy?
+Rostdan ham Premium sotib olmoqchimisiz? ||| Вы действительно хотите купить Premium? ||| Are you sure you want to buy Premium?
+Rostdan ham Premiumni uzaytirmoqchimisiz? ||| Вы действительно хотите продлить Premium? ||| Are you sure you want to extend Premium?
+Rostdan ham chiqmoqchimisiz? ||| Вы действительно хотите выйти? ||| Are you sure you want to log out?
+Rostdan ham boshlamoqchimisiz? ||| Вы действительно хотите начать? ||| Are you sure you want to start?
+Rostdan ham bekor qilmoqchimisiz? ||| Вы действительно хотите отменить? ||| Are you sure you want to cancel?
+Qayta kirish uchun login va parol kerak bo‘ladi. ||| Для повторного входа понадобятся логин и пароль. ||| You will need your login and password to sign in again.
+{name} — {price} coin. Tasdiqlash uchun profil parolingizni kiriting. ||| {name} — {price} coin. Для подтверждения введите пароль профиля. ||| {name} — {price} coins. Enter your profile password to confirm.
+{price} coin · {days} kun. Tasdiqlash uchun profil parolingizni kiriting. ||| {price} coin · {days} дн. Для подтверждения введите пароль профиля. ||| {price} coins · {days} days. Enter your profile password to confirm.
+{subject} fanidan bot bilan mashq boshlanadi. ||| Начнётся тренировка с ботом по предмету {subject}. ||| A practice match with a bot in {subject} will start.
+{subject} fanidan raqib qidiriladi. 5 savol, har biriga 20 soniya. ||| Будет найден соперник по предмету {subject}. 5 вопросов, по 20 секунд. ||| An opponent in {subject} will be searched. 5 questions, 20 seconds each.
+Raqib qidiruvi to‘xtatiladi. ||| Поиск соперника будет остановлен. ||| The opponent search will stop.
+Raqib qidiruvi to‘xtab, bot bilan o‘yin boshlanadi. ||| Поиск соперника остановится, начнётся игра с ботом. ||| The search will stop and a bot match will start.
+Yangi battle boshlanadi. ||| Начнётся новый баттл. ||| A new battle will start.
+Profil parolingiz ||| Пароль профиля ||| Your profile password
+Parolni kiriting ||| Введите пароль ||| Enter your password
+Parol noto‘g‘ri ||| Неверный пароль ||| Incorrect password
+Ha ||| Да ||| Yes
+Yo‘q ||| Нет ||| No
+Qolish ||| Остаться ||| Stay
+Boshlash ||| Начать ||| Start

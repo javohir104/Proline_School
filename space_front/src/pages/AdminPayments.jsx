@@ -8,6 +8,7 @@ import { toMonthKey, shiftMonth, monthLabel, formatSum, todayKey } from '../util
 import { formatDate } from '../utils/helpers'
 import { formatDueDate } from '../components/PaymentBanner'
 import { t, errorText } from '../i18n'
+import { confirmDialog } from '../components/ConfirmDialog'
 
 export const METHODS = {
   payme: { label: 'Payme', cls: 'bg-cyan-500/15 text-cyan-300 border-cyan-500/40' },
@@ -330,8 +331,8 @@ function BillingModal({ student, onClose, onSaved }) {
     save({ amount: Number(amount), nextDue: date })
   }
 
-  const disable = () => {
-    if (!window.confirm(t('{name} uchun oylik to‘lov o‘chirilsinmi? Do‘kon bloklanmaydi.', { name: student.name }))) return
+  const disable = async () => {
+    if (!(await confirmDialog({ title: 'Rostdan ham davom etmoqchimisiz?', message: t('{name} uchun oylik to‘lov o‘chirilsinmi? Do‘kon bloklanmaydi.', { name: student.name }), danger: true }))) return
     save({ nextDue: null })
   }
 

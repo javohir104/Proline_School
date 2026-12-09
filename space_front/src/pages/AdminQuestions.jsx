@@ -6,6 +6,7 @@ import { adminService } from '../services'
 import { MarsCard } from '../components/ui'
 import { DIRECTIONS, getDirection } from '../utils/directions'
 import { t, errorText } from '../i18n'
+import { confirmDialog } from '../components/ConfirmDialog'
 
 const EMPTY = { direction: 'math', text: '', code: '', options: ['', '', '', ''], correctIndex: 0, difficulty: 'easy', isActive: true }
 const DIFFICULTY = { easy: 'Oson', medium: 'O‘rta', hard: 'Qiyin' }
@@ -35,7 +36,7 @@ export default function AdminQuestions() {
   }, [load])
 
   const remove = async (q) => {
-    if (!window.confirm(t('"{text}" savolini o‘chirasizmi?', { text: q.text.slice(0, 60) }))) return
+    if (!(await confirmDialog({ title: 'Rostdan ham davom etmoqchimisiz?', message: t('"{text}" savolini o‘chirasizmi?', { text: q.text.slice(0, 60) }), danger: true }))) return
     try {
       await adminService.deleteBattleQuestion(q._id)
       toast.success(t('O‘chirildi'))

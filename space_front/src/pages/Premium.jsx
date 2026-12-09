@@ -4,6 +4,7 @@ import { Crown, Coins, CalendarCheck, Swords, Zap, BarChart3, Palette, Loader2, 
 import { ResponsiveContainer, BarChart, Bar, XAxis, YAxis, Tooltip, AreaChart, Area, CartesianGrid } from 'recharts'
 import { toast } from 'react-hot-toast'
 import { premiumService } from '../services'
+import { confirmDialog } from '../components/ConfirmDialog'
 import { useAuth } from '../context/AuthContext'
 import { Avatar } from '../components/ui'
 import { FRAMES, PREMIUM_PRICE, isPremium } from '../utils/premium'
@@ -36,18 +37,23 @@ export default function Premium() {
   }, [])
 
   const buy = async () => {
+    let res = null
     setBuying(true)
-    try {
-      const res = await premiumService.buy()
-      setInfo(res.data.premium)
-      await refreshUser()
-      setConfirm(false)
-      toast.success(t('ProLine Premium faollashtirildi 👑'))
-    } catch (err) {
-      toast.error(errorText(err, 'Xatolik'))
-    } finally {
-      setBuying(false)
-    }
+    const ok = await confirmDialog({
+      title: active ? 'Rostdan ham Premiumni uzaytirmoqchimisiz?' : 'Rostdan ham Premium sotib olmoqchimisiz?',
+      message: t('{price} coin · {days} kun. Tasdiqlash uchun profil parolingizni kiriting.', { price, days }),
+      password: true,
+      confirmText: 'Sotib olish',
+      onConfirm: async (password) => {
+        res = await premiumService.buy(password)
+      },
+    })
+    setBuying(false)
+    if (!ok) return
+    setInfo(res.data.premium)
+    setConfirm(false)
+    toast.success(t('ProLine Premium faollashtirildi 👑'))
+    await refreshUser().catch(() => {})
   }
 
   return (

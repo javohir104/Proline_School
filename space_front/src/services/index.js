@@ -25,7 +25,7 @@ export const coinService = {
 
 export const shopService = {
   getProducts: () => api.get('/shop'),
-  buy: (productId) => api.post(`/shop/purchase/${productId}`),
+  buy: (productId, password) => api.post(`/shop/purchase/${productId}`, { password }),
   getPurchases: () => api.get('/shop/purchases'),
 }
 
@@ -121,7 +121,7 @@ export const studentService = {
 // ProLine Premium
 export const premiumService = {
   info: () => api.get('/premium'),
-  buy: () => api.post('/premium/buy'),
+  buy: (password) => api.post('/premium/buy', { password }),
   setFrame: (frame) => api.put('/premium/frame', { frame }),
   stats: () => api.get('/premium/stats'),
 }
