@@ -651,5 +651,9 @@ export default {
   "Ha": "Yes",
   "Yo‘q": "No",
   "Qolish": "Stay",
-  "Boshlash": "Start"
+  "Boshlash": "Start",
+  "Qaysi guruh limitidan?": "From which group's limit?",
+  "Guruhni tanlang": "Choose a group",
+  "Bu o‘quvchi shu guruhda emas": "This student isn't in this group",
+  "Guruhning 2 haftalik limiti. Yangi davrda yana {n} ga tiklanadi.": "The group's 2-week limit. It resets to {n} in the next period."
 }

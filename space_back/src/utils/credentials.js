@@ -12,8 +12,12 @@ const generateLogin = async () => {
   throw new Error("Login yaratib bo'lmadi");
 };
 
-// 5 xonali raqamli parol
-const generatePassword = () => digits(5);
+// Chalkashtirmaydigan kichik harflar (l, o, i, q kabi raqamga o'xshaganlari yo'q)
+const LETTERS = 'abcdefghjkmnprstuvxyz';
+const letters = (n) => Array.from({ length: n }, () => LETTERS[crypto.randomInt(0, LETTERS.length)]).join('');
+
+// Tushunarli parol: 2 ta harf + 4 ta raqam, masalan "km4827"
+const generatePassword = () => letters(2) + digits(4);
 
 const normalizePhone = (phone) => {
   const d = String(phone || '').replace(/\D/g, '');

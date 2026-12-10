@@ -50,6 +50,7 @@ export default function GrantHistory({ service = teacherService, all = false }) 
                     </p>
                     <p className="text-xs text-space-400 truncate">
                       {t(tt.description)}
+                      {tt.group?.name ? ` · ${tt.group.name}` : ''}
                       {all && tt.givenBy ? ` · ${tt.givenBy.name}` : ''} · {new Date(tt.createdAt).toLocaleString(getLocale())}
                     </p>
                   </div>

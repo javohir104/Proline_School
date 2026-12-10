@@ -38,6 +38,12 @@ const coinTransactionSchema = new mongoose.Schema(
       ref: 'User',
       default: null,
     },
+    // Ustoz coinni qaysi guruh limitidan berdi
+    group: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: 'Group',
+      default: null,
+    },
     balanceAfter: {
       type: Number,
       required: true,

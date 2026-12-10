@@ -27,7 +27,8 @@ const ROLE_TABS = [
 const REASONS = ['Darsda faol qatnashdi', 'Uy vazifasini bajardi', 'Testdan yaxshi natija', 'Intizom buzildi']
 
 // Ustoz paneli va admin panelida o'quvchilarga coin berish uchun umumiy komponent.
-// api: { getStudents(params), giveCoins(id, amount, reason), blockUser?(id, block), changeRole?(id, role) }
+// api: { getStudents(params), giveCoins(id, amount, reason, group?), blockUser?(id, block), changeRole?(id, role) }
+// Ustoz rejimida coin ustozga emas, GURUHGA ajratiladi: har guruhning o'z 2 haftalik limiti bor.
 // canManage = admin rejimi: bloklash va rolni (o'quvchi/ustoz/admin) o'zgartirish
 export default function StudentCoins({ api, canBlock = false, canManage = false }) {
   const { user: me } = useAuth()
@@ -35,8 +36,7 @@ export default function StudentCoins({ api, canBlock = false, canManage = false 
   const [search, setSearch] = useState('')
   const [direction, setDirection] = useState('')
   const [students, setStudents] = useState([])
-  const [budget, setBudget] = useState(null) // ustoz: { total, used, remaining, periodEnd }
-  const [groups, setGroups] = useState(null) // ustoz guruhlari
+  const [groups, setGroups] = useState(null) // ustoz guruhlari, har biri { budget: { total, used, remaining, periodEnd } }
   const [groupId, setGroupId] = useState('')
   const [loading, setLoading] = useState(true)
   const [target, setTarget] = useState(null) // { student, sign }
@@ -52,7 +52,6 @@ export default function StudentCoins({ api, canBlock = false, canManage = false 
         role: canManage ? roleTab : undefined,
       })
       setStudents(res.data.students || [])
-      setBudget(res.data.budget || null)
       if (res.data.groups) setGroups(res.data.groups)
     } catch (err) {
       toast.error(errorText(err, 'O‘quvchilarni yuklab bo‘lmadi'))
@@ -65,6 +64,10 @@ export default function StudentCoins({ api, canBlock = false, canManage = false 
     const tt = setTimeout(load, 300)
     return () => clearTimeout(tt)
   }, [load])
+
+  const setGroupBudget = (budget) =>
+    setGroups((list) => list?.map((g) => (String(g._id) === String(budget.group) ? { ...g, budget } : g)))
+  const selectedGroup = groups?.find((g) => g._id === groupId)
 
   const updateStudent = (id, patch) => setStudents((list) => list.map((s) => (s._id === id ? { ...s, ...patch } : s)))
 
@@ -126,6 +129,11 @@ export default function StudentCoins({ api, canBlock = false, canManage = false 
                 }`}
               >
                 {g.name}
+                {g.budget && (
+                  <span className={`ml-1.5 text-xs tabular-nums ${groupId === g._id ? 'text-white/80' : g.budget.remaining <= g.budget.total * 0.15 ? 'text-red-400' : 'text-amber-300'}`}>
+                    · {g.budget.remaining}
+                  </span>
+                )}
               </button>
             ))}
           </div>
@@ -146,7 +154,13 @@ export default function StudentCoins({ api, canBlock = false, canManage = false 
         )}
       </div>
 
-      {budget && <BudgetCard budget={budget} />}
+      {groups && (selectedGroup ? (
+        selectedGroup.budget && <BudgetCard name={selectedGroup.name} budget={selectedGroup.budget} />
+      ) : (
+        <div className="grid sm:grid-cols-2 xl:grid-cols-3 gap-3">
+          {groups.filter((g) => g.budget).map((g) => <BudgetCard key={g._id} name={g.name} budget={g.budget} compact />)}
+        </div>
+      ))}
 
       <div className="glass-card overflow-hidden">
         {loading ? (
@@ -249,11 +263,12 @@ export default function StudentCoins({ api, canBlock = false, canManage = false 
         {target && (
           <CoinModal
             target={target}
-            budget={budget}
+            groups={groups}
+            defaultGroup={groupId}
             onClose={() => setTarget(null)}
             onDone={(balance, newBudget) => {
               updateStudent(target.student._id, { coinBalance: balance })
-              if (newBudget) setBudget(newBudget)
+              if (newBudget) setGroupBudget(newBudget)
               setTarget(null)
             }}
             giveCoins={api.giveCoins}
@@ -264,49 +279,56 @@ export default function StudentCoins({ api, canBlock = false, canManage = false 
   )
 }
 
-// Ustozning 2 haftalik coin limiti
-function BudgetCard({ budget }) {
+// Guruhning 2 haftalik coin limiti
+function BudgetCard({ name, budget, compact = false }) {
   const pct = Math.min(100, Math.round((budget.used / budget.total) * 100))
   const [, m, d] = budget.periodEnd.split('-').map(Number)
   const until = `${d} ${t(MONTHS[m - 1])}`
   const low = budget.remaining <= budget.total * 0.15
   return (
-    <div className="glass-card p-4 md:p-5 flex flex-col sm:flex-row sm:items-center gap-4">
+    <div className={`glass-card flex gap-4 ${compact ? 'p-4 items-center' : 'p-4 md:p-5 flex-col sm:flex-row sm:items-center'}`}>
       <div className="w-12 h-12 rounded-xl bg-amber-500/15 text-amber-300 flex items-center justify-center shrink-0"><Coins size={22} /></div>
       <div className="flex-1 min-w-0">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
           <p className="font-semibold">
-            {t('2 haftalik limit')}: <span className={low ? 'text-red-400' : 'text-amber-300'}>{t('{n} coin qoldi', { n: budget.remaining })}</span>
+            {name} · <span className={low ? 'text-red-400' : 'text-amber-300'}>{t('{n} coin qoldi', { n: budget.remaining })}</span>
           </p>
-          <p className="text-xs text-space-400">{t('{used} / {total} berildi · {date} gacha', { used: budget.used, total: budget.total, date: until })}</p>
+          <p className={`text-xs text-space-400 ${compact ? 'w-full' : ''}`}>{t('{used} / {total} berildi · {date} gacha', { used: budget.used, total: budget.total, date: until })}</p>
         </div>
         <div className="h-2 rounded-full bg-space-700 mt-2 overflow-hidden">
           <div className={`h-full rounded-full ${low ? 'bg-red-500' : 'bg-gradient-to-r from-amber-400 to-amber-500'}`} style={{ width: `${pct}%` }} />
         </div>
-        <p className="text-[11px] text-space-500 mt-1.5">{t('Yangi davrda limit yana {n} ga tiklanadi.', { n: budget.total })}</p>
+        {!compact && <p className="text-[11px] text-space-500 mt-1.5">{t('Guruhning 2 haftalik limiti. Yangi davrda yana {n} ga tiklanadi.', { n: budget.total })}</p>}
       </div>
     </div>
   )
 }
 
-function CoinModal({ target, budget, onClose, onDone, giveCoins }) {
+function CoinModal({ target, groups, defaultGroup, onClose, onDone, giveCoins }) {
   const { student, sign } = target
+  // Ustoz: o'quvchi o'qiydigan (va ustozga biriktirilgan) guruhlar — coin shulardan birining limitidan beriladi
+  const options = groups ? groups.filter((g) => student.groupIds?.includes(String(g._id))) : null
+  const [groupId, setGroupId] = useState(() =>
+    options?.some((g) => g._id === defaultGroup) ? defaultGroup : options?.[0]?._id || ''
+  )
+  const group = options?.find((g) => g._id === groupId)
   const [amount, setAmount] = useState(10)
   const [reason, setReason] = useState('')
   const [saving, setSaving] = useState(false)
   const giving = sign > 0
-  // Ustoz coin berayotganda — limit qoldig'i; olayotganda — o'quvchi balansi
-  const max = giving ? budget?.remaining ?? null : student.coinBalance
+  // Ustoz coin berayotganda — guruh limiti qoldig'i; olayotganda — o'quvchi balansi
+  const max = giving ? (options ? group?.budget?.remaining ?? 0 : null) : student.coinBalance
 
   const submit = async (e) => {
     e.preventDefault()
     const value = Math.abs(parseInt(amount, 10))
+    if (options && !group) return toast.error(t('Guruhni tanlang'))
     if (!value) return toast.error(t('Miqdorni kiriting'))
     if (max !== null && value > max) return toast.error(t('Ko‘pi bilan {n} coin', { n: max }))
     if (reason.trim().length < 2) return toast.error(t('Sababini yozing'))
     setSaving(true)
     try {
-      const res = await giveCoins(student._id, sign * value, reason.trim())
+      const res = await giveCoins(student._id, sign * value, reason.trim(), group?._id)
       toast.success(`${student.name}: ${giving ? '+' : '−'}${value} coin`)
       onDone(res.data.user.coinBalance, res.data.budget)
     } catch (err) {
@@ -343,6 +365,30 @@ function CoinModal({ target, budget, onClose, onDone, giveCoins }) {
             <X size={20} />
           </button>
         </div>
+
+        {options && (
+          <div className="space-y-2">
+            <p className="text-xs text-space-400">{t('Qaysi guruh limitidan?')}</p>
+            {options.length === 0 ? (
+              <p className="text-sm text-red-400">{t('Bu o‘quvchi sizning guruhingizda emas')}</p>
+            ) : (
+              <div className="flex flex-wrap gap-2">
+                {options.map((g) => (
+                  <button
+                    key={g._id}
+                    type="button"
+                    onClick={() => setGroupId(g._id)}
+                    className={`px-3 py-2 rounded-xl text-sm font-medium border transition-colors ${
+                      groupId === g._id ? 'bg-mars-600 border-mars-600 text-white' : 'border-space-700 text-space-300 hover:text-white'
+                    }`}
+                  >
+                    {g.name} <span className={`text-xs tabular-nums ${groupId === g._id ? 'text-white/80' : 'text-amber-300'}`}>· {t('{n} coin qoldi', { n: g.budget?.remaining ?? 0 })}</span>
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
+        )}
 
         <div>
           <div className="flex items-center gap-3">

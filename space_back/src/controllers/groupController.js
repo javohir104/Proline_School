@@ -8,6 +8,7 @@ const AppError = require('../utils/AppError');
 const asyncHandler = require('../utils/asyncHandler');
 const { DIRECTIONS } = require('../config/directions');
 const { addToGroup } = require('../services/studentAccountService');
+const { budgetsOf } = require('../services/coinGrantService');
 const { todayKey, currentMonthKey, isValidMonthKey, isValidDateKey, isLessonDate, attendanceWindow } = require('../utils/schedule');
 
 const STUDENT_FIELDS = 'name email login phone avatar direction premiumUntil premiumFrame';
@@ -53,12 +54,18 @@ const toClient = (g) => {
   return { ...rest, studentsCount: members.length };
 };
 
+// Guruhlar ro'yxatiga joriy 2 haftalik coin qoldig'ini qo'shadi
+const withBudgets = async (groups) => {
+  const budgets = await budgetsOf(groups.map((g) => g._id));
+  return groups.map((g) => ({ ...toClient(g), coinBudget: budgets[String(g._id)] }));
+};
+
 // ---------- Admin ----------
 exports.list = asyncHandler(async (req, res) => {
   const query = {};
   if (DIRECTIONS.includes(req.query.direction)) query.direction = req.query.direction;
   const groups = await Group.find(query).populate('teacher', 'name').sort({ createdAt: -1 }).lean();
-  res.status(200).json({ success: true, groups: groups.map(toClient) });
+  res.status(200).json({ success: true, groups: await withBudgets(groups) });
 });
 
 exports.get = asyncHandler(async (req, res) => {
@@ -127,7 +134,7 @@ const loadGroupFor = async (req) => {
 exports.teacherGroups = asyncHandler(async (req, res) => {
   const query = req.user.role === 'admin' && req.query.all === 'true' ? {} : { teacher: req.user._id };
   const groups = await Group.find(query).populate('teacher', 'name').sort({ 'schedule.startTime': 1 }).lean();
-  res.status(200).json({ success: true, groups: groups.map(toClient) });
+  res.status(200).json({ success: true, groups: await withBudgets(groups) });
 });
 
 exports.getAttendance = asyncHandler(async (req, res) => {

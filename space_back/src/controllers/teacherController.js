@@ -1,6 +1,6 @@
 const User = require('../models/User');
 const CoinTransaction = require('../models/CoinTransaction');
-const { grant, budgetOf } = require('../services/coinGrantService');
+const { grant, budgetsOf } = require('../services/coinGrantService');
 const Group = require('../models/Group');
 const mongoose = require('mongoose');
 const { DIRECTIONS } = require('../config/directions');
@@ -37,18 +37,27 @@ exports.getStudents = asyncHandler(async (req, res) => {
     .sort({ name: 1 })
     .limit(300)
     .lean();
+  if (isTeacher) {
+    // Har bir o'quvchi ustozning qaysi guruhlarida o'qishini bildiramiz (coin shu guruh limitidan beriladi)
+    const groupsOf = {};
+    for (const g of groups) for (const m of g.members) (groupsOf[String(m.student)] ||= []).push(String(g._id));
+    for (const s of students) s.groupIds = groupsOf[String(s._id)] || [];
+  }
+  const budgets = isTeacher ? await budgetsOf(groups.map((g) => g._id)) : null;
   res.status(200).json({
     success: true,
     students,
-    budget: isTeacher ? await budgetOf(req.user._id) : null,
-    groups: groups ? groups.map((g) => ({ _id: g._id, name: g.name, direction: g.direction, studentsCount: g.members.length })) : undefined,
+    groups: groups
+      ? groups.map((g) => ({ _id: g._id, name: g.name, direction: g.direction, studentsCount: g.members.length, budget: budgets[String(g._id)] }))
+      : undefined,
   });
 });
 
 exports.giveCoins = asyncHandler(async (req, res) => {
-  const { amount, reason } = req.body;
+  const { amount, reason, group } = req.body;
   const data = await grant({
     userId: req.params.id,
+    groupId: group,
     amount,
     reason,
     givenBy: req.user.id,
@@ -63,6 +72,7 @@ exports.getGrants = asyncHandler(async (req, res) => {
   const transactions = await CoinTransaction.find(query)
     .populate('user', 'name direction')
     .populate('givenBy', 'name role')
+    .populate('group', 'name')
     .sort({ createdAt: -1 })
     .limit(100)
     .lean();

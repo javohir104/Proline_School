@@ -98,7 +98,8 @@ export const adminService = {
 
 export const teacherService = {
   getStudents: (params) => api.get('/teacher/students', { params }),
-  giveCoins: (id, amount, reason) => api.post(`/teacher/students/${id}/coins`, { amount, reason }),
+  // group: coin qaysi guruh limitidan beriladi
+  giveCoins: (id, amount, reason, group) => api.post(`/teacher/students/${id}/coins`, { amount, reason, group }),
   getGrants: () => api.get('/teacher/grants'),
   // Davomat
   getGroups: () => api.get('/teacher/groups'),

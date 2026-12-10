@@ -706,3 +706,7 @@ Ha ||| Да ||| Yes
 Yo‘q ||| Нет ||| No
 Qolish ||| Остаться ||| Stay
 Boshlash ||| Начать ||| Start
+Qaysi guruh limitidan? ||| Из лимита какой группы? ||| From which group's limit?
+Guruhni tanlang ||| Выберите группу ||| Choose a group
+Bu o‘quvchi shu guruhda emas ||| Этот ученик не в этой группе ||| This student isn't in this group
+Guruhning 2 haftalik limiti. Yangi davrda yana {n} ga tiklanadi. ||| 2-недельный лимит группы. В новом периоде снова станет {n}. ||| The group's 2-week limit. It resets to {n} in the next period.

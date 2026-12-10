@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
-import { Loader2, Users, Clock, CalendarDays, ChevronRight, BookOpen } from 'lucide-react'
+import { Loader2, Users, Clock, CalendarDays, ChevronRight, BookOpen, Coins } from 'lucide-react'
 import { teacherService } from '../services'
 import { getDirection } from '../utils/directions'
 import { daysLabel, timeLabel, isLessonDay } from '../utils/schedule'
@@ -59,6 +59,9 @@ export default function TeacherGroups() {
                     <p className="flex items-center gap-2"><CalendarDays size={15} className="text-space-500" /> {daysLabel(g.schedule?.days)}</p>
                     <p className="flex items-center gap-2"><Clock size={15} className="text-space-500" /> {timeLabel(g.schedule)}{g.room ? ` · ${g.room}` : ''}</p>
                     <p className="flex items-center gap-2"><Users size={15} className="text-space-500" /> {t('{n} ta o‘quvchi', { n: g.studentsCount ?? g.students?.length ?? 0 })}</p>
+                    {g.coinBudget && (
+                      <p className="flex items-center gap-2"><Coins size={15} className="text-amber-400" /> <span className={g.coinBudget.remaining <= g.coinBudget.total * 0.15 ? 'text-red-400' : 'text-amber-300'}>{t('{n} coin qoldi', { n: g.coinBudget.remaining })}</span><span className="text-space-500 text-xs">/ {g.coinBudget.total}</span></p>
+                    )}
                   </div>
                   <div className="mt-4 flex items-center justify-end text-sm font-semibold text-mars-400">
                     {t('Davomat')} <ChevronRight size={16} />

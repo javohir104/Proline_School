@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
 import {
-  Plus, X, Loader2, Pencil, Trash2, Users, Clock, CalendarDays, Wallet, ClipboardCheck, UserPlus, Search, GraduationCap, Layers,
+  Plus, X, Loader2, Pencil, Trash2, Users, Clock, CalendarDays, Wallet, ClipboardCheck, UserPlus, Search, GraduationCap, Layers, Coins,
 } from 'lucide-react'
 import { toast } from 'react-hot-toast'
 import { adminService } from '../services'
@@ -96,6 +96,9 @@ export default function AdminGroups() {
                   <p className="flex items-center gap-2"><CalendarDays size={15} className="text-space-500" /> {daysLabel(g.schedule?.days) || '—'}</p>
                   <p className="flex items-center gap-2"><Clock size={15} className="text-space-500" /> {timeLabel(g.schedule) || '—'}{g.room ? ` · ${g.room}` : ''}</p>
                   <p className="flex items-center gap-2"><Wallet size={15} className="text-space-500" /> {formatSum(g.price)} / {t('oy')}</p>
+                  {g.coinBudget && (
+                    <p className="flex items-center gap-2"><Coins size={15} className="text-amber-400" /> <span className={g.coinBudget.remaining <= g.coinBudget.total * 0.15 ? 'text-red-400' : 'text-amber-300'}>{t('{n} coin qoldi', { n: g.coinBudget.remaining })}</span><span className="text-space-500 text-xs">/ {g.coinBudget.total}</span></p>
+                  )}
                 </div>
 
                 <div className="grid grid-cols-2 gap-2 mt-4">
