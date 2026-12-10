@@ -655,5 +655,6 @@ export default {
   "Qaysi guruh limitidan?": "Из лимита какой группы?",
   "Guruhni tanlang": "Выберите группу",
   "Bu o‘quvchi shu guruhda emas": "Этот ученик не в этой группе",
-  "Guruhning 2 haftalik limiti. Yangi davrda yana {n} ga tiklanadi.": "2-недельный лимит группы. В новом периоде снова станет {n}."
+  "Guruhning 2 haftalik limiti. Yangi davrda yana {n} ga tiklanadi.": "2-недельный лимит группы. В новом периоде снова станет {n}.",
+  "Bu odam ustoz — o‘quvchi qilib qo‘shish uchun avval rolini “O‘quvchi” qiling": "Этот человек — учитель. Чтобы добавить как ученика, сначала смените роль на «Ученик»"
 }

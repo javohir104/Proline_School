@@ -79,6 +79,8 @@ exports.changeRole = asyncHandler(async (req, res) => {
   target.role = role;
   if (role !== 'user') target.isBlocked = false;
   await target.save();
+  if (role !== 'user') await Group.updateMany({ 'members.student': target._id }, { $pull: { members: { student: target._id } } });
+  if (role !== 'teacher') await Group.updateMany({ teacher: target._id }, { $set: { teacher: null } });
   res.status(200).json({ success: true, user: target.toPublicJSON() });
 });
 

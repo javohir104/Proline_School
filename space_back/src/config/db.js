@@ -45,6 +45,7 @@ const connectDB = async ({ retry = false } = {}) => {
     console.log(`MongoDB connected: ${conn.connection.host}`);
     try {
       await require('../services/bootstrap').ensureAdmin();
+      await require('../services/bootstrap').cleanGroupMembers().catch((e) => console.warn('Guruh a’zolarini tozalab bo‘lmadi:', e.message));
     } catch (e) {
       console.error('Admin akkauntini tayyorlashda xato:', e.message);
     }

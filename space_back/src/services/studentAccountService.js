@@ -9,6 +9,13 @@ const addToGroup = async (groupId, studentId) => {
   if (!mongoose.isValidObjectId(groupId)) throw new AppError('Guruh topilmadi', 404);
   const group = await Group.findById(groupId);
   if (!group) throw new AppError('Guruh topilmadi', 404);
+  // Ustoz/admin guruhga o'quvchi bo'lib qo'shilmaydi — avval rolini "o'quvchi" qilish kerak
+  if (!mongoose.isValidObjectId(studentId)) throw new AppError('O‘quvchi topilmadi', 404);
+  const person = await User.findById(studentId).select('role');
+  if (!person) throw new AppError('O‘quvchi topilmadi', 404);
+  if (person.role !== 'user') {
+    throw new AppError('Bu odam ustoz — o‘quvchi qilib qo‘shish uchun avval rolini “O‘quvchi” qiling', 400);
+  }
   if (!group.members.some((m) => String(m.student) === String(studentId))) {
     group.members.push({ student: studentId, joinedAt: new Date() });
     await group.save();

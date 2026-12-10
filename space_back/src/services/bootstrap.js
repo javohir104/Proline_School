@@ -39,4 +39,17 @@ const ensureAdmin = async () => {
   }
 };
 
-module.exports = { ensureAdmin };
+// Guruh a'zolari faqat o'quvchilar bo'ladi: avval o'quvchi bo'lib, keyin ustoz/admin
+// qilingan odamlar (eski ma'lumot) guruhlardan chiqariladi.
+const cleanGroupMembers = async () => {
+  const Group = require('../models/Group');
+  const nonStudents = await User.find({ role: { $ne: 'user' } }).distinct('_id');
+  if (!nonStudents.length) return;
+  const r = await Group.updateMany(
+    { 'members.student': { $in: nonStudents } },
+    { $pull: { members: { student: { $in: nonStudents } } } }
+  );
+  if (r.modifiedCount) console.log(`Guruhlardan o'quvchi bo'lmagan a'zolar chiqarildi: ${r.modifiedCount} ta guruh`);
+};
+
+module.exports = { ensureAdmin, cleanGroupMembers };

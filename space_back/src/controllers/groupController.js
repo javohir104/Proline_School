@@ -108,9 +108,7 @@ exports.remove = asyncHandler(async (req, res) => {
 exports.addStudent = asyncHandler(async (req, res) => {
   const { studentId } = req.body;
   if (!mongoose.isValidObjectId(studentId)) throw new AppError('O‘quvchi topilmadi', 404);
-  const student = await User.findOne({ _id: studentId, role: 'user' }).select('_id');
-  if (!student) throw new AppError('O‘quvchi topilmadi', 404);
-  await addToGroup(req.params.id, student._id);
+  await addToGroup(req.params.id, studentId);
   res.status(200).json({ success: true });
 });
 
