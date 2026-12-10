@@ -169,8 +169,16 @@ function BillingTab() {
                     <div className="text-left md:text-right">
                       <p className={`font-bold ${owes ? 'text-red-300' : ''}`}>{formatSum(owes ? b.debt : b.amount)}</p>
                       <p className="text-xs text-space-400">{formatDueDate(b.dueDate)} · {t('har oy {day}-sana', { day: b.day })}</p>
+                      {b.paid > 0 && <p className="text-xs text-emerald-400">{t('To‘langan')}: {formatSum(b.paid)} / {formatSum(b.amount)}</p>}
                     </div>
                   ) : null}
+                  {b.lastPayment && (
+                    <div className="text-left md:text-right text-xs">
+                      <p className="text-space-400">{t('Oxirgi to‘lov')}</p>
+                      <p className="font-semibold text-emerald-400">{formatSum(b.lastPayment.amount)}</p>
+                      <p className="text-space-500">{formatDate(b.lastPayment.paidAt)}</p>
+                    </div>
+                  )}
                   <span className={`text-[11px] px-2.5 py-1 rounded-full border font-semibold ${st.cls}`}>{t(st.label)}</span>
                   <div className="flex gap-1.5">
                     <button onClick={() => setEditing(s)} className="w-9 h-9 rounded-lg bg-space-700 text-space-300 hover:text-white flex items-center justify-center" title={t('Sozlash')}>

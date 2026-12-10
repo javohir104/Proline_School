@@ -656,5 +656,8 @@ export default {
   "Guruhni tanlang": "Choose a group",
   "Bu o‘quvchi shu guruhda emas": "This student isn't in this group",
   "Guruhning 2 haftalik limiti. Yangi davrda yana {n} ga tiklanadi.": "The group's 2-week limit. It resets to {n} in the next period.",
-  "Bu odam ustoz — o‘quvchi qilib qo‘shish uchun avval rolini “O‘quvchi” qiling": "This person is a teacher. To add them as a student, first change their role to “Student”"
+  "Bu odam ustoz — o‘quvchi qilib qo‘shish uchun avval rolini “O‘quvchi” qiling": "This person is a teacher. To add them as a student, first change their role to “Student”",
+  "Qoldi": "Left",
+  "Oxirgi to‘lov": "Last payment",
+  "{date} uchun": "for {date}"
 }

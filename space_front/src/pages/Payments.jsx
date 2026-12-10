@@ -75,7 +75,32 @@ export default function Payments() {
               {due ? t('To‘lash') : t('Oldindan to‘lash')}
             </button>
           </div>
+          {b.paid > 0 && (
+            <div className="relative mt-4">
+              <div className="flex justify-between text-xs text-white/85">
+                <span>{t('To‘langan')}: <b>{formatSum(b.paid)}</b> / {formatSum(b.amount)}</span>
+                <span>{t('Qoldi')}: <b>{formatSum(b.debt)}</b></span>
+              </div>
+              <div className="h-1.5 rounded-full bg-white/20 mt-1.5 overflow-hidden">
+                <div className="h-full rounded-full bg-white" style={{ width: `${Math.min(100, Math.round((b.paid / b.amount) * 100))}%` }} />
+              </div>
+            </div>
+          )}
           {b.shopBlocked && <Lock className="absolute right-4 bottom-4 text-white/10" size={90} />}
+        </div>
+      )}
+
+      {b.lastPayment && (
+        <div className="glass-card p-4 flex items-center gap-3">
+          <div className="w-11 h-11 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center shrink-0"><CheckCircle2 size={22} /></div>
+          <div className="flex-1 min-w-0">
+            <p className="text-xs text-space-400">{t('Oxirgi to‘lov')}</p>
+            <p className="font-bold text-lg">{formatSum(b.lastPayment.amount)}</p>
+          </div>
+          <div className="text-right text-xs text-space-400">
+            <p>{formatDate(b.lastPayment.paidAt)}</p>
+            <p>{t('{date} uchun', { date: b.lastPayment.dueDate ? formatDueDate(b.lastPayment.dueDate) : monthLabel(b.lastPayment.month) })}</p>
+          </div>
         </div>
       )}
 

@@ -34,10 +34,22 @@ const paidForDue = async (studentId, dueDate) => {
   return row?.sum || 0;
 };
 
+// Oxirgi to'lovlar: { [studentId]: { amount, paidAt, method, dueDate, month } }
+const lastPaymentsOf = async (studentIds) => {
+  if (!studentIds.length) return {};
+  const rows = await Payment.aggregate([
+    { $match: { student: { $in: studentIds.map((id) => new mongoose.Types.ObjectId(String(id))) }, status: 'paid' } },
+    { $sort: { paidAt: -1, createdAt: -1 } },
+    { $group: { _id: '$student', amount: { $first: '$amount' }, paidAt: { $first: '$paidAt' }, method: { $first: '$method' }, dueDate: { $first: '$dueDate' }, month: { $first: '$month' } } },
+  ]);
+  return Object.fromEntries(rows.map(({ _id, ...r }) => [String(_id), r]));
+};
+
 // state: 'none' (belgilanmagan) | 'upcoming' | 'due' (to'lov kuni / 2 kunlik muhlat) | 'overdue' (do'kon bloklangan)
 const statusOf = async (user) => {
   const b = user?.billing || {};
-  if (!b.nextDue || !b.amount) return { active: false, state: 'none', shopBlocked: false };
+  const lastPayment = user?._id ? (await lastPaymentsOf([user._id]))[String(user._id)] || null : null;
+  if (!b.nextDue || !b.amount) return { active: false, state: 'none', shopBlocked: false, lastPayment };
   const today = todayKey();
   const paid = await paidForDue(user._id, b.nextDue);
   const debt = Math.max(0, b.amount - paid);
@@ -55,6 +67,7 @@ const statusOf = async (user) => {
     graceUntil,
     daysLeft: daysBetween(today, b.nextDue), // to'lov kunigacha (manfiy = o'tib ketgan)
     shopBlocked: state === 'overdue' && debt > 0,
+    lastPayment,
   };
 };
 
@@ -116,17 +129,19 @@ const listAll = async ({ search } = {}) => {
       ])
     : [];
   const paidMap = Object.fromEntries(rows.map((r) => [`${r._id.s}:${r._id.d}`, r.sum]));
+  const lastMap = await lastPaymentsOf(users.map((u) => u._id));
   const today = todayKey();
   return users.map((u) => {
     const b = u.billing || {};
-    let status = { active: false, state: 'none', shopBlocked: false };
+    const lastPayment = lastMap[String(u._id)] || null;
+    let status = { active: false, state: 'none', shopBlocked: false, lastPayment };
     if (b.nextDue && b.amount) {
       const paid = paidMap[`${u._id}:${b.nextDue}`] || 0;
       const debt = Math.max(0, b.amount - paid);
       const graceUntil = addDays(b.nextDue, GRACE_DAYS);
       let state = 'upcoming';
       if (today >= b.nextDue) state = today <= graceUntil ? 'due' : 'overdue';
-      status = { active: true, state, amount: b.amount, paid, debt, dueDate: b.nextDue, day: b.day, graceUntil, daysLeft: daysBetween(today, b.nextDue), shopBlocked: state === 'overdue' && debt > 0 };
+      status = { active: true, state, amount: b.amount, paid, debt, dueDate: b.nextDue, day: b.day, graceUntil, daysLeft: daysBetween(today, b.nextDue), shopBlocked: state === 'overdue' && debt > 0, lastPayment };
     }
     const { billing, ...rest } = u;
     return { ...rest, billing: status };
