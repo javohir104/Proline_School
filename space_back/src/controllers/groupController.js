@@ -238,8 +238,9 @@ exports.attendanceOverview = asyncHandler(async (req, res) => {
     .populate('teacher', 'name avatar')
     .populate('members.student', 'name avatar')
     .lean();
-  const lessonGroups = groups.filter((g) => isLessonDate(g.schedule, date));
-  const ids = lessonGroups.map((g) => g._id);
+  // Ustozga 3-4 ta guruh biriktirilgan bo'lishi mumkin: hammasini qaytaramiz, dars bo'lmagan kun 'off'
+  const lessonIds = groups.filter((g) => isLessonDate(g.schedule, date)).map((g) => g._id);
+  const ids = lessonIds;
   const records = await Attendance.find({ group: { $in: ids }, date, status: { $in: ['present', 'absent'] } })
     .populate('markedBy', 'name')
     .select('group student status markedBy updatedAt')
@@ -253,7 +254,7 @@ exports.attendanceOverview = asyncHandler(async (req, res) => {
   }
 
   const now = nowTime();
-  const rows = lessonGroups.map((g) => {
+  const rows = groups.map((g) => {
     const students = g.members.filter((m) => m.student).map((m) => m.student);
     const recs = byGroup.get(String(g._id)) || [];
     const statusOf = new Map(recs.map((r) => [String(r.student), r.status]));
@@ -261,7 +262,8 @@ exports.attendanceOverview = asyncHandler(async (req, res) => {
     const absent = students.filter((s) => statusOf.get(String(s._id)) === 'absent');
     const last = recs.reduce((a, r) => (!a || r.updatedAt > a.updatedAt ? r : a), null);
     let state;
-    if (recs.length) state = 'marked';
+    if (!isLessonDate(g.schedule, date)) state = 'off';
+    else if (recs.length) state = 'marked';
     else if (date < today || (date === today && now >= g.schedule.endTime)) state = 'missed';
     else if (date === today && now >= g.schedule.startTime) state = 'live';
     else state = 'upcoming';
@@ -289,6 +291,7 @@ exports.attendanceOverview = asyncHandler(async (req, res) => {
 
   const summary = rows.reduce(
     (s, r) => {
+      if (r.state === 'off') return s;
       s.groups += 1;
       s.students += r.total;
       s.present += r.present;

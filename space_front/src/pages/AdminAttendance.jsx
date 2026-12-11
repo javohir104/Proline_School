@@ -7,7 +7,7 @@ import {
 import { adminService } from '../services'
 import { Avatar } from '../components/ui'
 import { getDirection } from '../utils/directions'
-import { timeLabel, todayKey } from '../utils/schedule'
+import { timeLabel, daysLabel, todayKey } from '../utils/schedule'
 import { t, getLocale } from '../i18n'
 
 const STATES = {
@@ -15,6 +15,7 @@ const STATES = {
   live: { label: 'Dars ketmoqda', icon: Radio, cls: 'bg-sky-500/15 text-sky-400 border-sky-500/40', dot: 'bg-sky-400' },
   missed: { label: 'Yo‘qlama qilinmadi', icon: AlertTriangle, cls: 'bg-red-500/15 text-red-400 border-red-500/40', dot: 'bg-red-400' },
   upcoming: { label: 'Dars hali boshlanmagan', icon: Hourglass, cls: 'bg-space-700 text-space-300 border-space-600', dot: 'bg-space-500' },
+  off: { label: 'Bu kunda darsi yo‘q', icon: CalendarDays, cls: 'bg-space-800 text-space-500 border-space-700', dot: 'bg-space-700' },
 }
 
 const NO_TEACHER = 'none'
@@ -40,6 +41,7 @@ const byTeacher = (groups) => {
     if (!map.has(id)) map.set(id, { id, teacher: g.teacher, groups: [] })
     map.get(id).groups.push(g)
   }
+  for (const v of map.values()) v.groups.sort((a, b) => (a.state === 'off') - (b.state === 'off') || a.schedule.startTime.localeCompare(b.schedule.startTime))
   return [...map.values()].sort((a, b) => (a.teacher?.name || 'я').localeCompare(b.teacher?.name || 'я'))
 }
 
@@ -115,6 +117,7 @@ export default function AdminAttendance() {
             <div className="flex lg:flex-col gap-2 overflow-x-auto pb-1">
               {teachers.map((tc) => {
                 const done = tc.groups.filter((g) => g.state === 'marked').length
+                const lessons = tc.groups.filter((g) => g.state !== 'off').length
                 const missed = tc.groups.some((g) => g.state === 'missed')
                 const active = tc.id === current.id
                 return (
@@ -132,7 +135,7 @@ export default function AdminAttendance() {
                     )}
                     <div className="min-w-0 flex-1">
                       <p className="font-semibold truncate">{tc.teacher?.name || t('Ustoz biriktirilmagan')}</p>
-                      <p className="text-xs text-space-400">{t('{done} / {n} guruh yo‘qlama qilindi', { done, n: tc.groups.length })}</p>
+                      <p className="text-xs text-space-400">{t('{n} ta guruh', { n: tc.groups.length })} · {lessons ? t('bugun {done} / {n} yo‘qlama', { done, n: lessons }) : t('bu kunda dars yo‘q')}</p>
                     </div>
                     {missed && <AlertTriangle size={16} className="text-red-400 shrink-0" />}
                   </button>
@@ -142,26 +145,38 @@ export default function AdminAttendance() {
           </div>
 
           <div className="space-y-4 min-w-0">
-            {/* 2-qadam: shu ustozning guruhlari */}
-            <div className="flex flex-wrap gap-2">
-              {current.groups.map((g) => (
-                <button
-                  key={g._id}
-                  onClick={() => setGroupId(g._id)}
-                  className={`flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-medium transition-colors ${
-                    g._id === group._id ? 'bg-mars-600 text-white' : 'bg-space-800 text-space-400 hover:text-white'
-                  }`}
-                >
-                  <span className={`w-2 h-2 rounded-full ${STATES[g.state].dot}`} />
-                  {g.name}
-                  <span className="opacity-70 text-xs">{g.schedule.startTime}</span>
-                </button>
-              ))}
+            {/* 2-qadam: shu ustozning guruhlari (3-4 ta bo'lishi mumkin) — har biri alohida */}
+            <div>
+              <p className="text-xs uppercase tracking-wide text-space-500 px-1 mb-2">
+                {t('{name} guruhlari', { name: current.teacher?.name || t('Ustoz biriktirilmagan') })} · {current.groups.length}
+              </p>
+              <div className="grid sm:grid-cols-2 xl:grid-cols-4 gap-2">
+                {current.groups.map((g, i) => {
+                  const active = g._id === group._id
+                  const st = STATES[g.state]
+                  return (
+                    <button
+                      key={g._id}
+                      onClick={() => setGroupId(g._id)}
+                      className={`p-3 rounded-xl text-left border transition-colors ${active ? 'bg-mars-600/15 border-mars-600/60' : 'bg-space-800 border-transparent hover:bg-space-700'} ${g.state === 'off' ? 'opacity-60' : ''}`}
+                    >
+                      <div className="flex items-center gap-2">
+                        <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-space-700 text-space-300">{i + 1}-{t('guruh')}</span>
+                        <span className={`w-2 h-2 rounded-full ${st.dot}`} />
+                        <span className="text-[11px] text-space-400 truncate">{t(st.label)}</span>
+                      </div>
+                      <p className="font-semibold mt-1.5 truncate">{g.name}</p>
+                      <p className="text-xs text-space-400 truncate">{daysLabel(g.schedule.days)} · {timeLabel(g.schedule)}</p>
+                      {g.state === 'marked' && <p className="text-xs mt-1"><span className="text-green-400">{g.present}</span><span className="text-space-500"> / </span><span className="text-red-400">{g.absent}</span><span className="text-space-500"> · {g.total}</span></p>}
+                    </button>
+                  )
+                })}
+              </div>
             </div>
 
             {/* 3-qadam: tanlangan guruh davomati */}
             <AnimatePresence mode="wait">
-              <GroupPanel key={group._id + date} group={group} />
+              <GroupPanel key={group._id + date} group={group} index={current.groups.indexOf(group) + 1} count={current.groups.length} />
             </AnimatePresence>
           </div>
         </div>
@@ -170,7 +185,7 @@ export default function AdminAttendance() {
   )
 }
 
-function GroupPanel({ group: g }) {
+function GroupPanel({ group: g, index, count }) {
   const dir = getDirection(g.direction)
   const st = STATES[g.state]
   const rate = g.present + g.absent ? Math.round((g.present / (g.present + g.absent)) * 100) : 0
@@ -187,8 +202,11 @@ function GroupPanel({ group: g }) {
         <div className="flex items-center gap-3 flex-1 min-w-0">
           <div className={`w-12 h-12 rounded-xl bg-gradient-to-br ${dir.color} flex items-center justify-center font-bold shrink-0`}>{dir.short}</div>
           <div className="min-w-0">
+            <p className="text-xs text-space-400 flex items-center gap-1.5">
+              <GraduationCap size={13} /> {g.teacher?.name || t('Ustoz biriktirilmagan')} · {t('{i}/{n} guruh', { i: index, n: count })}
+            </p>
             <p className="text-lg font-bold truncate">{g.name}</p>
-            <p className="text-sm text-space-400 flex items-center gap-1.5"><Clock size={14} /> {timeLabel(g.schedule)}{g.room ? ` · ${g.room}` : ''} · {t(dir.label)}</p>
+            <p className="text-sm text-space-400 flex items-center gap-1.5"><Clock size={14} /> {daysLabel(g.schedule.days)} · {timeLabel(g.schedule)}{g.room ? ` · ${g.room}` : ''} · {t(dir.label)}</p>
           </div>
         </div>
         <span className={`self-start sm:self-center inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium border ${st.cls}`}>
@@ -218,6 +236,10 @@ function GroupPanel({ group: g }) {
           <div className="bg-green-500" style={{ width: `${(g.present / g.total) * 100}%` }} />
           <div className="bg-red-500" style={{ width: `${(g.absent / g.total) * 100}%` }} />
         </div>
+      )}
+
+      {g.state === 'off' && (
+        <p className="text-sm text-space-400 rounded-xl bg-space-800/60 p-3">{t('Bu guruhning tanlangan kunda darsi yo‘q. Dars kunlari: {days}', { days: daysLabel(g.schedule.days) })}</p>
       )}
 
       {g.students.length === 0 ? (
