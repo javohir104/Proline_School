@@ -277,6 +277,9 @@ exports.attendanceOverview = asyncHandler(async (req, res) => {
       absent: absent.length,
       unmarked: students.length - present.length - absent.length,
       absentStudents: absent.map((s) => ({ _id: s._id, name: s.name, avatar: s.avatar })),
+      students: students
+        .map((s) => ({ _id: s._id, name: s.name, avatar: s.avatar, status: statusOf.get(String(s._id)) || null }))
+        .sort((a, b) => a.name.localeCompare(b.name)),
       markedBy: last?.markedBy || null,
       markedAt: last?.updatedAt || null,
       state,
