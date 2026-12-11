@@ -34,6 +34,7 @@ router.delete('/groups/:id', groupController.remove);
 router.post('/groups/:id/students', groupController.addStudent);
 router.delete('/groups/:id/students/:studentId', groupController.removeStudent);
 router.get('/groups/:id/attendance', groupController.getAttendance);
+router.get('/attendance-overview', groupController.attendanceOverview);
 
 // To'lovlar
 router.get('/payments', paymentController.adminList);

@@ -87,6 +87,8 @@ export const adminService = {
   addGroupStudent: (id, studentId) => api.post(`/admin/groups/${id}/students`, { studentId }),
   removeGroupStudent: (id, studentId) => api.delete(`/admin/groups/${id}/students/${studentId}`),
   getGroupAttendance: (id, month) => api.get(`/admin/groups/${id}/attendance`, { params: { month } }),
+  // Barcha guruhlar davomati (kun bo'yicha): { summary, groups: [...] }
+  getAttendanceOverview: (date) => api.get('/admin/attendance-overview', { params: { date } }),
   // To'lovlar
   getPayments: (params) => api.get('/admin/payments', { params }),
   createPayment: (data) => api.post('/admin/payments', data), // naqd / karta orqali qo'lda kiritish

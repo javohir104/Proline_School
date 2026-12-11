@@ -26,6 +26,7 @@ import GroupAttendance from './pages/GroupAttendance'
 import AdminGroups from './pages/AdminGroups'
 import AdminPayments from './pages/AdminPayments'
 import AdminApplications from './pages/AdminApplications'
+import AdminAttendance from './pages/AdminAttendance'
 import Payments from './pages/Payments'
 import MyLessons from './pages/MyLessons'
 import Premium from './pages/Premium'
@@ -96,6 +97,7 @@ export default function App() {
         <Route path="/admin/*" element={<RoleRoute roles={['admin']}><AdminLayout /></RoleRoute>}>
           <Route path="dashboard" element={<AdminDashboard />} />
           <Route path="applications" element={<AdminApplications />} />
+          <Route path="attendance" element={<AdminAttendance />} />
           <Route path="groups" element={<AdminGroups />} />
           <Route path="groups/:id/attendance" element={<GroupAttendance admin />} />
           <Route path="payments" element={<AdminPayments />} />

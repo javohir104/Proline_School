@@ -9,7 +9,7 @@ const asyncHandler = require('../utils/asyncHandler');
 const { DIRECTIONS } = require('../config/directions');
 const { addToGroup } = require('../services/studentAccountService');
 const { budgetsOf } = require('../services/coinGrantService');
-const { todayKey, currentMonthKey, isValidMonthKey, isValidDateKey, isLessonDate, attendanceWindow } = require('../utils/schedule');
+const { todayKey, nowTime, currentMonthKey, isValidMonthKey, isValidDateKey, isLessonDate, attendanceWindow } = require('../utils/schedule');
 
 const STUDENT_FIELDS = 'name email login phone avatar direction premiumUntil premiumFrame';
 
@@ -228,3 +228,73 @@ exports.myAttendance = asyncHandler(async (req, res) => {
   res.status(200).json({ success: true, records });
 });
 
+
+// Admin: tanlangan kundagi barcha guruhlar davomati (ustozlar qilgan yo'qlama)
+// GET /admin/attendance-overview?date=YYYY-MM-DD
+exports.attendanceOverview = asyncHandler(async (req, res) => {
+  const today = todayKey();
+  const date = isValidDateKey(req.query.date) ? req.query.date : today;
+  const groups = await Group.find({ isActive: { $ne: false } })
+    .populate('teacher', 'name avatar')
+    .populate('members.student', 'name avatar')
+    .lean();
+  const lessonGroups = groups.filter((g) => isLessonDate(g.schedule, date));
+  const ids = lessonGroups.map((g) => g._id);
+  const records = await Attendance.find({ group: { $in: ids }, date, status: { $in: ['present', 'absent'] } })
+    .populate('markedBy', 'name')
+    .select('group student status markedBy updatedAt')
+    .lean();
+
+  const byGroup = new Map();
+  for (const r of records) {
+    const k = String(r.group);
+    if (!byGroup.has(k)) byGroup.set(k, []);
+    byGroup.get(k).push(r);
+  }
+
+  const now = nowTime();
+  const rows = lessonGroups.map((g) => {
+    const students = g.members.filter((m) => m.student).map((m) => m.student);
+    const recs = byGroup.get(String(g._id)) || [];
+    const statusOf = new Map(recs.map((r) => [String(r.student), r.status]));
+    const present = students.filter((s) => statusOf.get(String(s._id)) === 'present');
+    const absent = students.filter((s) => statusOf.get(String(s._id)) === 'absent');
+    const last = recs.reduce((a, r) => (!a || r.updatedAt > a.updatedAt ? r : a), null);
+    let state;
+    if (recs.length) state = 'marked';
+    else if (date < today || (date === today && now >= g.schedule.endTime)) state = 'missed';
+    else if (date === today && now >= g.schedule.startTime) state = 'live';
+    else state = 'upcoming';
+    return {
+      _id: g._id,
+      name: g.name,
+      direction: g.direction,
+      room: g.room,
+      schedule: g.schedule,
+      teacher: g.teacher,
+      total: students.length,
+      present: present.length,
+      absent: absent.length,
+      unmarked: students.length - present.length - absent.length,
+      absentStudents: absent.map((s) => ({ _id: s._id, name: s.name, avatar: s.avatar })),
+      markedBy: last?.markedBy || null,
+      markedAt: last?.updatedAt || null,
+      state,
+    };
+  });
+  rows.sort((a, b) => a.schedule.startTime.localeCompare(b.schedule.startTime));
+
+  const summary = rows.reduce(
+    (s, r) => {
+      s.groups += 1;
+      s.students += r.total;
+      s.present += r.present;
+      s.absent += r.absent;
+      s[r.state] += 1;
+      return s;
+    },
+    { groups: 0, students: 0, present: 0, absent: 0, marked: 0, missed: 0, live: 0, upcoming: 0 }
+  );
+
+  res.status(200).json({ success: true, date, today, now, summary, groups: rows });
+});

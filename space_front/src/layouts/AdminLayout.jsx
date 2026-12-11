@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { LayoutDashboard, Users, GraduationCap, Swords, ShoppingBag, PackageCheck, Layers, Wallet, UserPlus } from 'lucide-react'
+import { LayoutDashboard, Users, GraduationCap, Swords, ShoppingBag, PackageCheck, Layers, Wallet, UserPlus, ClipboardCheck } from 'lucide-react'
 import PanelLayout from './PanelLayout'
 import { adminService } from '../services'
 import { t } from '../i18n'
@@ -37,6 +37,7 @@ export default function AdminLayout() {
   const nav = [
     { name: 'Boshqaruv', path: '/admin/dashboard', icon: LayoutDashboard },
     { name: 'Arizalar', path: '/admin/applications', icon: UserPlus, badge: applications },
+    { name: 'Davomat', path: '/admin/attendance', icon: ClipboardCheck },
     { name: 'Guruhlar', path: '/admin/groups', icon: Layers },
     { name: 'To‘lovlar', path: '/admin/payments', icon: Wallet },
     { name: 'Buyurtmalar', path: '/admin/orders', icon: PackageCheck, badge: pending },
