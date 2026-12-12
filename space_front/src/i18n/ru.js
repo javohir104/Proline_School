@@ -293,6 +293,7 @@ export default {
   "Qarz yo‘q ✓": "Долгов нет ✓",
   "To‘lash": "Оплатить",
   "Online to‘lov": "Онлайн-оплата",
+  "Online to‘lov tez orada qo‘shiladi": "Онлайн-оплата скоро будет добавлена",
   "{sum} to‘lash": "Оплатить {sum}",
   "To‘lov {provider} sahifasida xavfsiz amalga oshiriladi": "Оплата безопасно проходит на странице {provider}",
   "To‘lov qabul qilindi! Rahmat 🎉": "Оплата принята! Спасибо 🎉",

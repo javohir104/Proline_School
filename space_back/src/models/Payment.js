@@ -6,7 +6,7 @@ const paymentSchema = new mongoose.Schema(
     // Eski (guruh bo'yicha) to'lovlarda guruh bor; shaxsiy oylik to'lovda null
     group: { type: mongoose.Schema.Types.ObjectId, ref: 'Group', default: null },
     // Shaxsiy oylik to'lov: qaysi to'lov sanasi uchun (YYYY-MM-DD)
-    dueDate: { type: String, default: null, match: /^d{4}-d{2}-d{2}$/ },
+    dueDate: { type: String, default: null, match: /^\d{4}-\d{2}-\d{2}$/ },
     month: { type: String, required: true, match: /^\d{4}-\d{2}$/ }, // YYYY-MM
     amount: { type: Number, required: true, min: 1 }, // so'm
     method: { type: String, enum: ['payme', 'click', 'cash', 'card'], required: true },

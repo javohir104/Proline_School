@@ -149,6 +149,8 @@ const personalCheckout = async (req, res, provider) => {
 
 // { group, month, provider } -> { url }
 exports.checkout = asyncHandler(async (req, res) => {
+  // Online to'lov hali ishga tushmagan: .env'da ONLINE_PAYMENTS=true bo'lmaguncha Payme/Click'ga yo'naltirmaymiz
+  if (process.env.ONLINE_PAYMENTS !== 'true') throw new AppError('Online to‘lov tez orada qo‘shiladi', 503);
   const { group: groupId, month, provider } = req.body;
   if (!['payme', 'click'].includes(provider)) throw new AppError('To‘lov tizimini tanlang', 400);
   if (!groupId) return personalCheckout(req, res, provider);

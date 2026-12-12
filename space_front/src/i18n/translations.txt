@@ -321,6 +321,7 @@ To‘lanishi kerak ||| К оплате ||| Amount due
 Qarz yo‘q ✓ ||| Долгов нет ✓ ||| No debt ✓
 To‘lash ||| Оплатить ||| Pay
 Online to‘lov ||| Онлайн-оплата ||| Online payment
+Online to‘lov tez orada qo‘shiladi ||| Онлайн-оплата скоро будет добавлена ||| Online payment is coming soon
 {sum} to‘lash ||| Оплатить {sum} ||| Pay {sum}
 To‘lov {provider} sahifasida xavfsiz amalga oshiriladi ||| Оплата безопасно проходит на странице {provider} ||| Payment is processed securely on the {provider} page
 To‘lov qabul qilindi! Rahmat 🎉 ||| Оплата принята! Спасибо 🎉 ||| Payment received! Thank you 🎉

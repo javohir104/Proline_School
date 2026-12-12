@@ -1,11 +1,10 @@
 import { useState } from 'react'
 import { motion } from 'framer-motion'
-import { Loader2, X, CheckCircle2, ShieldCheck } from 'lucide-react'
+import { X, CheckCircle2, ShieldCheck } from 'lucide-react'
 import { toast } from 'react-hot-toast'
-import { studentService } from '../services'
 import { formatSum } from '../utils/schedule'
 import { formatDueDate } from './PaymentBanner'
-import { t, errorText } from '../i18n'
+import { t } from '../i18n'
 
 const PROVIDERS = [
   { id: 'payme', label: 'Payme', cls: 'from-cyan-400 to-teal-600' },
@@ -15,17 +14,11 @@ const PROVIDERS = [
 // Oylik to'lovni Payme / Click orqali to'lash
 export default function PayModal({ billing, onClose }) {
   const [provider, setProvider] = useState('payme')
-  const [loading, setLoading] = useState(false)
 
-  const pay = async () => {
-    setLoading(true)
-    try {
-      const res = await studentService.checkout({ provider })
-      window.location.href = res.data.url
-    } catch (err) {
-      toast.error(errorText(err, 'To‘lovni boshlab bo‘lmadi'))
-      setLoading(false)
-    }
+  // Online to'lov hali ulanmagan: Payme/Click tanlanadi, lekin to'lash bosilganda "tez orada" xabari chiqadi.
+  // Ulanganda checkout'ni qaytaring: studentService.checkout({ provider }) -> window.location.href = res.data.url
+  const pay = () => {
+    toast(t('Online to‘lov tez orada qo‘shiladi'), { icon: '⏳' })
   }
 
   return (
@@ -58,8 +51,8 @@ export default function PayModal({ billing, onClose }) {
             </button>
           ))}
         </div>
-        <button onClick={pay} disabled={loading} className="mars-btn w-full gap-2">
-          {loading && <Loader2 size={18} className="animate-spin" />} {t('{sum} to‘lash', { sum: formatSum(billing.debt) })}
+        <button onClick={pay} className="mars-btn w-full gap-2">
+          {t('{sum} to‘lash', { sum: formatSum(billing.debt) })}
         </button>
         <p className="text-xs text-space-500 flex items-center justify-center gap-1.5">
           <ShieldCheck size={14} /> {t('To‘lov {provider} sahifasida xavfsiz amalga oshiriladi', { provider: provider === 'payme' ? 'Payme' : 'Click' })}
