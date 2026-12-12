@@ -35,6 +35,8 @@ export default function PaymentBanner({ billing }) {
               ? t('To‘lovdan so‘ng do‘kon darhol ochiladi')
               : t('{date} gacha to‘lang, aks holda do‘kon yopiladi', { date: formatDueDate(billing.graceUntil) })}
           </p>
+          {/* Online to'lov ulanmaguncha: adminga borib to'lash */}
+          <p className="text-sm font-semibold mt-1">{t('Online to‘lov hali qo‘shilmagan. Adminga borib Click yoki naqd to‘lov qiling')}</p>
         </div>
         <button onClick={() => setOpen(true)} className={`px-5 py-3 rounded-xl font-bold text-white shrink-0 ${blocked ? 'bg-red-600 hover:bg-red-500' : 'mars-btn'}`}>
           {t('To‘lash')}

@@ -28,7 +28,7 @@ const billingReminders = async () => {
     if (!st.active || st.debt <= 0) continue;
     const sent = await sendToUser(user._id, {
       title: 'ProLine · Oylik to‘lov',
-      body: `Bugun oylik to‘lov kuni: ${formatSum(st.debt)}. ${st.graceUntil} gacha to‘lang, aks holda do‘kon yopiladi.`,
+      body: `Bugun oylik to‘lov kuni: ${formatSum(st.debt)}. ${st.graceUntil} gacha to‘lang, aks holda do‘kon yopiladi. Adminga borib Click yoki naqd to‘lang.`,
       url: '/user/payments',
       tag: `billing-${st.dueDate}`,
     });

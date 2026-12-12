@@ -293,7 +293,7 @@ export default {
   "Qarz yo‘q ✓": "No debt ✓",
   "To‘lash": "Pay",
   "Online to‘lov": "Online payment",
-  "Online to‘lov tez orada qo‘shiladi": "Online payment is coming soon",
+  "Online to‘lov hali qo‘shilmagan. Adminga borib Click yoki naqd to‘lov qiling": "Online payment isn't available yet. Please pay the administrator via Click or in cash",
   "{sum} to‘lash": "Pay {sum}",
   "To‘lov {provider} sahifasida xavfsiz amalga oshiriladi": "Payment is processed securely on the {provider} page",
   "To‘lov qabul qilindi! Rahmat 🎉": "Payment received! Thank you 🎉",

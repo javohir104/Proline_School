@@ -18,7 +18,7 @@ export default function PayModal({ billing, onClose }) {
   // Online to'lov hali ulanmagan: Payme/Click tanlanadi, lekin to'lash bosilganda "tez orada" xabari chiqadi.
   // Ulanganda checkout'ni qaytaring: studentService.checkout({ provider }) -> window.location.href = res.data.url
   const pay = () => {
-    toast(t('Online to‘lov tez orada qo‘shiladi'), { icon: '⏳' })
+    toast(t('Online to‘lov hali qo‘shilmagan. Adminga borib Click yoki naqd to‘lov qiling'), { icon: '⏳', duration: 6000 })
   }
 
   return (
